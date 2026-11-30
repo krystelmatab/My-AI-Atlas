@@ -10,6 +10,7 @@ _site/
 tools/preview.py
 tools/.cache/
 tools/__pycache__/
+tools/schemas/
 
 # Configuration et skills Claude Code (usage perso, jamais publiés)
 .claude/
