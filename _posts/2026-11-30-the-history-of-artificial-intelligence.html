@@ -1,0 +1,3567 @@
+---
+title: "The History of Artificial Intelligence"
+date: 2026-11-30
+section: explained
+excerpt: "From a fake chess machine in 1770 to AI agents: big promises, two crashes and a comeback, in eight chapters you open one by one."
+image: /assets/images/history-of-ai-cover.png
+---
+
+<!--
+  Article: "The History of Artificial Intelligence" (AI Explained).
+  Layout : 8 chapters as bands that open on click, one event open at a time.
+  All CSS is scoped under .ha-wrap.
+-->
+
+<style>
+.ha-wrap {
+  /* ============================================================ */
+  /* Section : design tokens                                      */
+  /* ============================================================ */
+  /* ============================================================ */
+  /* Section : base                                               */
+  /* ============================================================ */
+  /* Paints the band above the sticky bar on phones with a notch */
+  /* ---- Strip colors, shared by the rail and the overview ---- */
+  /* ============================================================ */
+  /* Section : hero                                               */
+  /* ============================================================ */
+  /* ============================================================ */
+  /* Section : intro blocks                                       */
+  /* ============================================================ */
+  /* ============================================================ */
+  /* Section : chapters and bands                                 */
+  /* ============================================================ */
+  /* ---- Looping illustration motion (only when motion is allowed) ---- */
+  /* ============================================================ */
+  /* Section : chart bars that draw themselves while scrolling    */
+  /* ============================================================ */
+  /* ============================================================ */
+  /* Section : figures                                            */
+  /* ============================================================ */
+  /* ---- Horizontal bar rows ---- */
+  /* ============================================================ */
+  /* Section : big number tiles                                   */
+  /* ============================================================ */
+  /* ============================================================ */
+  /* Section : overview strip and chapter list                    */
+  /* ============================================================ */
+  /* ============================================================ */
+  /* Section : rules versus learning                              */
+  /* ============================================================ */
+  /* ============================================================ */
+  /* Section : quotes                                             */
+  /* ============================================================ */
+  /* ============================================================ */
+  /* Section : timeline rail (milestones)                         */
+  /* ============================================================ */
+  /* ============================================================ */
+  /* Section : demos                                              */
+  /* ============================================================ */
+  /* ---- Cabinet ---- */
+  /* ---- Neuron playground ---- */
+  /* ---- ELIZA chat ---- */
+  /* ---- Attention heat map ---- */
+  /* ---- Counter ---- */
+  /* ============================================================ */
+  /* Section : layout helpers                                     */
+  /* ============================================================ */
+  /* ============================================================ */
+  /* Section : milestone cards (chapter 1)                        */
+  /* ============================================================ */
+  /* ---- Blocks nested inside a card ---- */
+  /* ============================================================ */
+  /* Section : wide layout, chapters and events that open         */
+  /* ============================================================ */
+  /* Section : neutralise the site theme inside the article */
+}
+
+.ha-wrap {
+  --paper: #FBF7F2;
+  --card: #FFFFFF;
+  --ink: #3A241C;
+  --muted: #6F564B;
+  --line: #E6D9CD;
+  --maroon: #430C05;
+  --terracotta: #D46F4D;
+  --terracotta-ink: #A9472A;
+  --amber: #FFBF66;
+  --cyan: #08C5D1;
+  --cyan-pale: #BFE9EC;
+  --cyan-ink: #05707A;
+  --teal: #00353F;
+  --sand: #E3D3C2;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+
+.ha-wrap * {
+  box-sizing: border-box;
+}
+
+.ha-wrap {
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16.5px;
+  line-height: 1.7;
+  font-variant-ligatures: none;
+}
+
+.ha-wrap .col {
+  margin: 0 auto;
+}
+
+.ha-wrap h1, .ha-wrap h2, .ha-wrap h3, .ha-wrap h4 {
+  font-family: var(--serif);
+  color: var(--maroon);
+  text-wrap: balance;
+  font-weight: 600;
+  margin: 0;
+}
+
+.ha-wrap p {
+  margin: 0 0 1.1em;
+}
+
+.ha-wrap p:last-child {
+  margin-bottom: 0;
+}
+
+.ha-wrap strong {
+  color: var(--maroon);
+  font-weight: 600;
+}
+
+.ha-wrap a {
+  color: var(--teal);
+  text-underline-offset: 3px;
+}
+
+.ha-wrap a:focus-visible, .ha-wrap summary:focus-visible, .ha-wrap button:focus-visible, .ha-wrap input:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.ha-wrap .mono {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ha-wrap .c1 {
+  background: var(--sand);
+  color: var(--maroon);
+}
+
+.ha-wrap .c2 {
+  background: var(--amber);
+  color: var(--maroon);
+}
+
+.ha-wrap .c3 {
+  background: var(--teal);
+  color: var(--paper);
+}
+
+.ha-wrap .c4 {
+  background: var(--amber);
+  color: var(--maroon);
+}
+
+.ha-wrap .c5a {
+  background: var(--teal);
+  color: var(--paper);
+}
+
+.ha-wrap .c5b {
+  background: var(--cyan-pale);
+  color: var(--teal);
+}
+
+.ha-wrap .c6 {
+  background: var(--terracotta);
+  color: var(--maroon);
+}
+
+.ha-wrap .c7 {
+  background: var(--terracotta);
+  color: var(--maroon);
+}
+
+.ha-wrap .c8 {
+  background: var(--maroon);
+  color: var(--paper);
+}
+
+.ha-wrap .f1 {
+  flex: 13;
+}
+
+.ha-wrap .f2 {
+  flex: 17;
+}
+
+.ha-wrap .f3 {
+  flex: 8;
+}
+
+.ha-wrap .f4 {
+  flex: 7;
+}
+
+.ha-wrap .f5a {
+  flex: 6;
+}
+
+.ha-wrap .f5b {
+  flex: 18;
+}
+
+.ha-wrap .f6 {
+  flex: 5;
+}
+
+.ha-wrap .f7 {
+  flex: 6;
+}
+
+.ha-wrap .f8 {
+  flex: 4;
+}
+
+.ha-wrap .hero {
+  background: var(--maroon);
+  color: var(--paper);
+  margin-top: 20px;
+  padding: 36px 32px 0;
+  overflow: hidden;
+}
+
+.ha-wrap .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.ha-wrap .tag {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  border: 1px solid rgba(255, 191, 102, 0.5);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.ha-wrap .hero h1 {
+  color: var(--paper);
+  font-size: clamp(2.1rem, 7vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.ha-wrap .standfirst {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 3.2vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--amber);
+  margin: 16px 0 0;
+  max-width: 34em;
+}
+
+.ha-wrap .byline {
+  color: rgba(251, 247, 242, 0.7);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 18px;
+}
+
+.ha-wrap .hero-net {
+  display: block;
+  width: calc(100% + 64px);
+  margin: 18px -32px 0;
+  height: auto;
+}
+
+.ha-wrap .pulse-line {
+  stroke-dasharray: 10 100;
+  stroke-dashoffset: 10;
+}
+
+.ha-wrap .pulse-line.bwd {
+  opacity: 0;
+}
+
+.ha-wrap .lede {
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  line-height: 1.55;
+  color: var(--maroon);
+}
+
+.ha-wrap .intro {
+  margin-top: 40px;
+}
+
+.ha-wrap .intro h2 {
+  font-size: 1.25rem;
+  margin: 1.8em 0 0.5em;
+}
+
+.ha-wrap .chapter {
+  margin-top: 64px;
+}
+
+.ha-wrap .chapter h4.sub {
+  font-size: 1.2rem;
+  margin: 1.7em 0 0.5em;
+}
+
+.ha-wrap .band {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 28px 28px 24px;
+  margin-bottom: 26px;
+  overflow: hidden;
+}
+
+.ha-wrap .band .mono {
+  opacity: 0.85;
+}
+
+.ha-wrap .band h2 {
+  color: inherit;
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  line-height: 1.1;
+  margin-top: 10px;
+}
+
+.ha-wrap .band .years {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  margin-top: 12px;
+  opacity: 0.9;
+}
+
+.ha-wrap .band-art {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  justify-self: end;
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .ha-wrap .band {
+    grid-template-columns: 1fr;
+    padding: 22px 20px 18px;
+  }
+  .ha-wrap .band-art {
+    justify-self: center;
+    max-width: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ha-wrap .spin {
+    animation: spin 14s linear infinite;
+  }
+  .ha-wrap .spin-r {
+    animation: spin 14s linear infinite reverse;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .ha-wrap .glow {
+    animation: glow 2.4s ease-in-out infinite;
+  }
+  @keyframes glow {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  .ha-wrap .flow {
+    stroke-dasharray: 8 8;
+    animation: flow 1.2s linear infinite;
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+  .ha-wrap .snow circle {
+    animation: snow linear infinite;
+  }
+  @keyframes snow {
+    from {
+      transform: translateY(-10px);
+    }
+    to {
+      transform: translateY(205px);
+    }
+  }
+  .ha-wrap .twinkle {
+    animation: glow 3s ease-in-out infinite;
+  }
+  .ha-wrap .scan {
+    animation: scan 3.6s ease-in-out infinite;
+  }
+  @keyframes scan {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(70px);
+    }
+  }
+  .ha-wrap .typing circle {
+    animation: typing 1.2s ease-in-out infinite;
+  }
+  .ha-wrap .typing circle:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .ha-wrap .typing circle:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+  @keyframes typing {
+    50% {
+      transform: translateY(-5px);
+      opacity: 0.4;
+    }
+  }
+  .ha-wrap .pulse-line {
+    animation: pulse 3.6s linear infinite;
+  }
+  @keyframes pulse {
+    from {
+      stroke-dashoffset: 10;
+    }
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+  .ha-wrap .pulse-line.fwd {
+    animation: fwdk 4s linear infinite;
+  }
+  .ha-wrap .pulse-line.bwd {
+    animation: bwdk 4s linear infinite;
+  }
+  @keyframes fwdk {
+    0% {
+      stroke-dashoffset: 10;
+      opacity: 1;
+    }
+    49% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+    50%, 100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+  @keyframes bwdk {
+    0%, 50% {
+      stroke-dashoffset: 10;
+      opacity: 0;
+    }
+    51% {
+      stroke-dashoffset: 10;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+  }
+  .ha-wrap .ring {
+    animation: ring 2.4s ease-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  @keyframes ring {
+    from {
+      transform: scale(0.5);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ha-wrap .bar {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+    @keyframes draw {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+      to {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+    .ha-wrap .tile {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes rise {
+      from {
+        transform: translateY(18px);
+        opacity: 0.2;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.ha-wrap figure {
+  margin: 1.8em 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 20px 20px 16px;
+}
+
+.ha-wrap figcaption.title {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--maroon);
+  font-size: 1.08rem;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.ha-wrap figcaption.note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.ha-wrap .fig-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.ha-wrap .bars {
+  --lab: 7.2rem;
+  --gap: 12px;
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+
+.ha-wrap .bar-row {
+  display: grid;
+  grid-template-columns: var(--lab) 1fr;
+  align-items: center;
+  gap: var(--gap);
+  font-size: 0.88rem;
+}
+
+.ha-wrap .bar-label {
+  line-height: 1.3;
+}
+
+.ha-wrap .bar-label small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.ha-wrap .bar-track {
+  position: relative;
+  height: 28px;
+}
+
+.ha-wrap .bar {
+  height: 100%;
+  background: var(--terracotta);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--maroon);
+  min-width: 2.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-wrap .bar.maroon {
+  background: var(--maroon);
+  color: var(--paper);
+}
+
+.ha-wrap .bar.teal {
+  background: var(--teal);
+  color: var(--paper);
+}
+
+.ha-wrap .bar.amber {
+  background: var(--amber);
+}
+
+.ha-wrap .refline {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  border-left: 2px dashed var(--teal);
+  pointer-events: none;
+}
+
+.ha-wrap .refline span {
+  position: absolute;
+  top: -20px;
+  left: 6px;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.ha-wrap .grid-track {
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: 25% 100%;
+  border-right: 1px solid var(--line);
+}
+
+.ha-wrap .axis {
+  display: grid;
+  grid-template-columns: 7.2rem 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.ha-wrap .axis-ticks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.ha-wrap .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 1.8em 0;
+}
+
+.ha-wrap .tile {
+  padding: 18px 18px 16px;
+}
+
+.ha-wrap .tile .num {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-wrap .tile .what {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.ha-wrap .tile .src {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}
+
+.ha-wrap .strip {
+  display: flex;
+  height: 56px;
+}
+
+.ha-wrap .strip a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  border-right: 2px solid var(--card);
+  min-width: 0;
+  transition: filter 0.15s;
+}
+
+.ha-wrap .strip a:last-child {
+  border-right: 0;
+}
+
+.ha-wrap .strip a:hover {
+  filter: brightness(0.92);
+}
+
+.ha-wrap .tl2 {
+  position: relative;
+  height: 368px;
+  margin: 4px 0 0;
+}
+
+.ha-wrap .tl2-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 156px;
+}
+
+.ha-wrap .ti {
+  position: absolute;
+  left: var(--x);
+  display: flex;
+  width: 136px;
+  text-decoration: none;
+  color: var(--ink);
+  --h: 20px;
+}
+
+.ha-wrap .ti.r2 {
+  --h: 90px;
+}
+
+.ha-wrap .ti .stem {
+  display: block;
+  width: 0;
+  height: var(--h);
+  border-left: 2px solid var(--maroon);
+}
+
+.ha-wrap .ti.up {
+  bottom: 212px;
+  flex-direction: column;
+}
+
+.ha-wrap .ti.dn {
+  top: 212px;
+  flex-direction: column-reverse;
+}
+
+.ha-wrap .ti.ac {
+  transform: translateX(-50%);
+  align-items: center;
+  text-align: center;
+}
+
+.ha-wrap .ti.al {
+  margin-left: -1px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.ha-wrap .ti.ar {
+  transform: translateX(calc(-100% + 1px));
+  align-items: flex-end;
+  text-align: right;
+}
+
+.ha-wrap .ti .lbl {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.ha-wrap .ti .n {
+  display: inline-block;
+  min-width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  margin-right: 6px;
+}
+
+.ha-wrap .ti .t {
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+.ha-wrap .ti small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ha-wrap .ti:hover .t {
+  color: var(--terracotta-ink);
+}
+
+@media (max-width: 640px) {
+  .ha-wrap .tl2 {
+    height: auto;
+  }
+  .ha-wrap .tl2-bar {
+    position: static;
+    margin-bottom: 12px;
+  }
+  .ha-wrap .ti {
+    position: static;
+    transform: none !important;
+    width: auto;
+    margin: 0 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    text-align: left !important;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+  }
+  .ha-wrap .ti .stem {
+    display: none;
+  }
+  .ha-wrap .ti .lbl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    align-items: center;
+  }
+  .ha-wrap .ti .n {
+    margin: 0;
+  }
+  .ha-wrap .ti small {
+    margin: 0;
+  }
+}
+
+.ha-wrap .c5x {
+  background: linear-gradient(to right, var(--teal) 25%, var(--cyan-pale) 25%);
+  color: var(--teal);
+}
+
+.ha-wrap .f5 {
+  flex: 24;
+}
+
+.ha-wrap .tl .hd {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: var(--maroon);
+  margin: 3px 0 4px;
+}
+
+.ha-wrap .tl .tx {
+  display: block;
+}
+
+.ha-wrap .tl li.key {
+  padding-bottom: 20px;
+}
+
+.ha-wrap .tl li.key::before {
+  width: 24px;
+  height: 24px;
+  left: -30px;
+  top: 1px;
+  border-width: 4px;
+}
+
+.ha-wrap .tl li.key .hd {
+  font-size: 1.32rem;
+}
+
+.ha-wrap .tl li.key b {
+  display: inline-block;
+  background: var(--dot);
+  color: var(--chip, var(--paper));
+  padding: 1px 9px;
+}
+
+.ha-wrap .chapter p strong, .ha-wrap .intro p strong, .ha-wrap .tl .tx strong, .ha-wrap .bul strong, .ha-wrap .steps strong {
+  color: var(--maroon);
+  font-weight: 600;
+}
+
+.ha-wrap .bul {
+  list-style: none;
+  margin: 1em 0;
+  padding: 0;
+}
+
+.ha-wrap .bul li {
+  position: relative;
+  padding: 7px 0 7px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.ha-wrap .bul li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.ha-wrap .bul li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 16px;
+  width: 9px;
+  height: 9px;
+  background: var(--terracotta);
+}
+
+.ha-wrap .steps {
+  list-style: none;
+  counter-reset: st;
+  margin: 1em 0;
+  padding: 0;
+}
+
+.ha-wrap .steps li {
+  counter-increment: st;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ha-wrap .steps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.ha-wrap .steps li::before {
+  content: counter(st);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--maroon);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  font: 700 0.8rem var(--mono);
+}
+
+.ha-wrap .strip-years {
+  position: relative;
+  height: 22px;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.ha-wrap .strip-years span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.ha-wrap .strip-years span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  height: 5px;
+  border-left: 1px solid var(--muted);
+}
+
+.ha-wrap .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ha-wrap .legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ha-wrap .legend i {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  border: 1px solid rgba(67, 12, 5, 0.25);
+}
+
+.ha-wrap .toc {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 28px;
+}
+
+.ha-wrap .toc li {
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+
+.ha-wrap .toc a {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  padding: 8px 0;
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1.35;
+  font-size: 0.95rem;
+}
+
+.ha-wrap .toc a:hover {
+  color: var(--terracotta-ink);
+}
+
+.ha-wrap .toc b {
+  font-family: var(--mono);
+  color: var(--terracotta-ink);
+}
+
+.ha-wrap .toc small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .ha-wrap .toc {
+    columns: 1;
+  }
+}
+
+.ha-wrap .flow-title {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta-ink);
+  margin: 16px 0 8px;
+  font-weight: 700;
+}
+
+.ha-wrap .flowrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px 10px;
+}
+
+.ha-wrap .flowrow .box {
+  padding: 10px 14px;
+  border: 1.5px solid var(--maroon);
+  background: var(--paper);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.ha-wrap .flowrow .box small {
+  display: block;
+  color: var(--muted);
+}
+
+.ha-wrap .flowrow .box.out {
+  background: var(--amber);
+}
+
+.ha-wrap .flowrow .box.key {
+  background: var(--maroon);
+  color: var(--paper);
+}
+
+.ha-wrap .flowrow .box.key small {
+  color: var(--amber);
+}
+
+.ha-wrap .flowrow .op {
+  align-self: center;
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  color: var(--maroon);
+}
+
+.ha-wrap blockquote {
+  margin: 1.5em 0;
+  padding: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--maroon);
+}
+
+.ha-wrap blockquote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ha-wrap .tl {
+  list-style: none;
+  margin: 1.6em 0 0;
+  padding: 0 0 0 26px;
+  position: relative;
+}
+
+.ha-wrap .tl::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  border-left: 2px solid var(--line);
+}
+
+.ha-wrap .tl li {
+  position: relative;
+  padding: 0 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.ha-wrap .tl li::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--dot, var(--terracotta));
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--dot, var(--terracotta));
+}
+
+.ha-wrap .tl b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--terracotta-ink);
+  letter-spacing: 0.04em;
+}
+
+.ha-wrap .tl-title {
+  margin-top: 1.8em;
+}
+
+.ha-wrap .btn {
+  font: 600 0.9rem var(--sans);
+  background: var(--maroon);
+  color: var(--paper);
+  border: 0;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.ha-wrap .btn:hover {
+  background: var(--teal);
+}
+
+.ha-wrap .btn.alt {
+  background: var(--amber);
+  color: var(--maroon);
+}
+
+.ha-wrap .turk-door {
+  transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1);
+  transform-origin: 52px 185px;
+  transform-box: view-box;
+}
+
+.ha-wrap .turk-open .turk-door {
+  transform: scaleX(0.05);
+}
+
+.ha-wrap .turk-man {
+  opacity: 0;
+  transition: opacity 0.5s 0.3s;
+}
+
+.ha-wrap .turk-open .turk-man {
+  opacity: 1;
+}
+
+.ha-wrap .turk-arm {
+  transition: transform 0.6s;
+  transform-origin: 226px 78px;
+  transform-box: view-box;
+}
+
+.ha-wrap .turk-open .turk-arm {
+  transform: rotate(-14deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ha-wrap .turk-door, .ha-wrap .turk-man, .ha-wrap .turk-arm {
+    transition: none;
+  }
+}
+
+.ha-wrap .play {
+  display: grid;
+  gap: 12px;
+}
+
+.ha-wrap .in-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ha-wrap .in-row:first-of-type {
+  border-top: 0;
+}
+
+.ha-wrap .chk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.ha-wrap .chk input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--terracotta);
+}
+
+.ha-wrap .wt {
+  display: grid;
+  grid-template-columns: 1fr 3.2rem;
+  gap: 10px;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.ha-wrap .wt input[type=range] {
+  width: 100%;
+  accent-color: var(--maroon);
+}
+
+.ha-wrap .meter {
+  position: relative;
+  height: 30px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-top: 6px;
+}
+
+.ha-wrap .meter .fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--sand);
+  transition: width 0.25s, background 0.25s;
+}
+
+.ha-wrap .meter .fill.fire {
+  background: var(--terracotta);
+}
+
+.ha-wrap .meter .thr {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: 75%;
+  border-left: 2px dashed var(--teal);
+}
+
+.ha-wrap .meter-labels {
+  position: relative;
+  height: 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.ha-wrap .meter-labels span {
+  position: absolute;
+  top: 0;
+  left: var(--p);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.ha-wrap .meter-labels span:first-child {
+  transform: none;
+}
+
+.ha-wrap .meter-labels span:last-child {
+  transform: translateX(-100%);
+}
+
+.ha-wrap .verdict {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--maroon);
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ha-wrap .verdict span:last-child {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--amber);
+  align-self: center;
+}
+
+@media (max-width: 520px) {
+  .ha-wrap .in-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ha-wrap .chat {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  height: 250px;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ha-wrap .msg {
+  max-width: 82%;
+  padding: 8px 12px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.ha-wrap .msg.bot {
+  background: var(--maroon);
+  color: var(--paper);
+  align-self: flex-start;
+}
+
+.ha-wrap .msg.you {
+  background: var(--amber);
+  color: var(--maroon);
+  align-self: flex-end;
+}
+
+.ha-wrap .chat-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ha-wrap .chat-form input {
+  flex: 1;
+  min-width: 0;
+  font: 400 0.95rem var(--sans);
+  padding: 10px 12px;
+  border: 1px solid var(--maroon);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.ha-wrap .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.ha-wrap .chips button {
+  font: 500 0.78rem var(--sans);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ha-wrap .chips button:hover {
+  border-color: var(--terracotta);
+}
+
+.ha-wrap .tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ha-wrap .tok {
+  font: 500 1rem var(--serif);
+  border: 1.5px solid var(--maroon);
+  background: var(--paper);
+  color: var(--maroon);
+  padding: 6px 10px 4px;
+  cursor: pointer;
+  text-align: center;
+  min-width: 3rem;
+  position: relative;
+}
+
+.ha-wrap .tok small {
+  display: block;
+  font: 700 0.64rem var(--mono);
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ha-wrap .tok.sel {
+  background: var(--maroon);
+  color: var(--paper);
+}
+
+.ha-wrap .tok.sel small {
+  color: var(--amber);
+}
+
+.ha-wrap .counter {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 5.6vw, 2.3rem);
+  color: var(--maroon);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+
+.ha-wrap .split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .ha-wrap .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ha-wrap .lessons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 1.4em;
+}
+
+.ha-wrap .lesson {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 18px;
+}
+
+.ha-wrap .lesson svg {
+  width: 64px;
+  height: 64px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.ha-wrap .lesson h4 {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+}
+
+.ha-wrap .lesson p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .ha-wrap .lessons {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ha-wrap details {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.ha-wrap details:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.ha-wrap summary {
+  cursor: pointer;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--maroon);
+}
+
+.ha-wrap details p {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+}
+
+.ha-wrap .miles {
+  margin: 1.8em 0 0;
+}
+
+.ha-wrap .mile {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0 16px;
+}
+
+.ha-wrap .mile-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ha-wrap .mile-rail::after {
+  content: "";
+  flex: 1;
+  width: 3px;
+  margin-top: 6px;
+  background: var(--terracotta);
+}
+
+.ha-wrap .mile:last-child .mile-rail::after {
+  display: none;
+}
+
+.ha-wrap .mile-year {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: var(--maroon);
+  display: grid;
+  place-items: center;
+  font: 700 1rem var(--mono);
+  letter-spacing: -0.02em;
+  flex: none;
+}
+
+.ha-wrap .mile-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--terracotta);
+  padding: 20px 22px 22px;
+  margin-bottom: 28px;
+  min-width: 0;
+}
+
+.ha-wrap .mile-card h3 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.ha-wrap .mile-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--muted);
+  font-size: 1.02rem;
+  margin: 4px 0 16px;
+}
+
+.ha-wrap .mile-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ha-wrap .mile-main, .ha-wrap .mile-wow {
+  min-width: 0;
+}
+
+.ha-wrap .mile-main h4 {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--maroon);
+  margin: 0 0 8px;
+}
+
+.ha-wrap .facts {
+  margin: 0;
+}
+
+.ha-wrap .facts dt {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta-ink);
+  margin-top: 12px;
+}
+
+.ha-wrap .facts dt:first-child {
+  margin-top: 0;
+}
+
+.ha-wrap .facts dd {
+  margin: 3px 0 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.ha-wrap .mile-wow {
+  background: rgba(255, 191, 102, 0.26);
+  border-left: 4px solid var(--amber);
+  padding: 14px 16px;
+}
+
+.ha-wrap .mile-wow .k {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terracotta-ink);
+  margin-bottom: 8px;
+}
+
+.ha-wrap .mile-wow p {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  margin: 0 0 0.8em;
+}
+
+.ha-wrap .mile-wow p:last-child {
+  margin: 0;
+}
+
+.ha-wrap .mile-wide {
+  margin-top: 18px;
+}
+
+.ha-wrap .mile-vis {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.ha-wrap .mile-vis .cap {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.ha-wrap .mile-vis .small {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+.ha-wrap .mile-card figure {
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+}
+
+.ha-wrap .gate {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.ha-wrap .gate th {
+  font-weight: 700;
+  font-size: 0.64rem;
+  color: var(--muted);
+  padding: 4px;
+  border-bottom: 2px solid var(--maroon);
+}
+
+.ha-wrap .gate td {
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ha-wrap .gate td.o1 {
+  background: var(--terracotta);
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+.ha-wrap .gate tfoot td {
+  border: 0;
+  font-weight: 700;
+  color: var(--maroon);
+  padding-top: 6px;
+}
+
+.ha-wrap .bitrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.ha-wrap .bitrow b {
+  width: 1.3rem;
+  font-size: 1.3rem;
+  color: var(--maroon);
+  font-family: var(--serif);
+}
+
+.ha-wrap .bits {
+  display: flex;
+  gap: 3px;
+}
+
+.ha-wrap .bits i {
+  width: 18px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid var(--maroon);
+}
+
+.ha-wrap .bits i.b1 {
+  background: var(--maroon);
+  color: var(--paper);
+}
+
+.ha-wrap .bits i.b0 {
+  background: var(--paper);
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .ha-wrap .mile {
+    grid-template-columns: 52px 1fr;
+    gap: 0 10px;
+  }
+  .ha-wrap .mile-year {
+    width: 52px;
+    height: 52px;
+    font-size: 0.74rem;
+  }
+  .ha-wrap .mile-body, .ha-wrap .mile-body.two {
+    grid-template-columns: 1fr;
+  }
+  .ha-wrap .mile-card {
+    padding: 16px 16px 18px;
+  }
+}
+
+.ha-wrap .mile-card .chat-form .btn {
+  flex: none;
+}
+
+.ha-wrap .mile-card .bars {
+  --lab: 5.4rem;
+  --gap: 8px;
+}
+
+.ha-wrap .mile-card .axis {
+  grid-template-columns: 5.4rem 1fr;
+  gap: 8px;
+}
+
+.ha-wrap .sources {
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.ha-wrap .sources h4 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.ha-wrap .disclaimer {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 520px) {
+  .ha-wrap .hero {
+    padding: 28px 20px 0;
+  }
+  .ha-wrap .hero-net {
+    width: calc(100% + 40px);
+    margin-inline: -20px;
+  }
+  .ha-wrap figure {
+    padding: 16px 14px 12px;
+  }
+  .ha-wrap .bars {
+    --lab: 5.6rem;
+    --gap: 8px;
+  }
+  .ha-wrap .axis {
+    grid-template-columns: 5.6rem 1fr;
+    gap: 8px;
+  }
+  .ha-wrap .chapter {
+    margin-top: 52px;
+  }
+}
+
+.ha-wrap .hero-net {
+  max-height: 170px;
+}
+
+.ha-wrap .lede {
+  max-width: 46em;
+}
+
+.ha-wrap .duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+}
+
+.ha-wrap .duo > div {
+  min-width: 0;
+}
+
+.ha-wrap .chapter {
+  margin-top: 16px;
+}
+
+.ha-wrap .intro + .chapter {
+  margin-top: 40px;
+}
+
+.ha-wrap #lessons {
+  margin-top: 64px;
+}
+
+.ha-wrap .lessons {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.ha-wrap #bp {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.ha-wrap details.chap, .ha-wrap details.mile {
+  border: 0;
+  padding: 0;
+}
+
+.ha-wrap summary.band {
+  grid-template-columns: 1fr 190px;
+  padding: 22px 28px;
+  margin: 0;
+  list-style: none;
+  font: inherit;
+}
+
+.ha-wrap summary.band::-webkit-details-marker, .ha-wrap details.mile > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ha-wrap summary.band h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-top: 4px;
+}
+
+.ha-wrap summary.band .years {
+  margin-top: 4px;
+  font-size: 1rem;
+}
+
+.ha-wrap .band-lede {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 8px 0 12px;
+}
+
+.ha-wrap .band-cue {
+  display: inline-block;
+  font: 700 0.8rem var(--mono);
+  border: 1.5px solid currentColor;
+  padding: 4px 12px;
+}
+
+.ha-wrap .band-cue::before {
+  content: "+ Open: ";
+}
+
+.ha-wrap .chap[open] .band-cue::before {
+  content: "\2212  Close: ";
+}
+
+.ha-wrap summary.band:hover .band-cue {
+  text-decoration: underline;
+}
+
+.ha-wrap .chap-body {
+  padding: 8px 0 24px;
+}
+
+.ha-wrap .miles {
+  margin: 0;
+}
+
+.ha-wrap details.mile {
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+
+.ha-wrap details.mile > summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 64px 1fr 28px;
+  gap: 18px;
+  align-items: center;
+  padding: 14px 0;
+}
+
+.ha-wrap details.mile > summary::after {
+  content: "+";
+  font: 700 1.4rem var(--mono);
+  color: var(--terracotta-ink);
+  text-align: center;
+}
+
+.ha-wrap details.mile[open] > summary::after {
+  content: "\2212";
+}
+
+.ha-wrap details.mile > summary:hover .mile-title {
+  color: var(--terracotta-ink);
+}
+
+.ha-wrap .mile-year {
+  width: 60px;
+  height: 60px;
+  font-size: 0.88rem;
+}
+
+.ha-wrap .mile-head {
+  min-width: 0;
+}
+
+.ha-wrap .mile-title {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.ha-wrap .mile-head .mile-sub {
+  display: block;
+  margin: 2px 0 0;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.ha-wrap .mile-card {
+  margin: 4px 0 24px;
+}
+
+@media (max-width: 640px) {
+  .ha-wrap .duo {
+    grid-template-columns: 1fr;
+  }
+  .ha-wrap summary.band {
+    grid-template-columns: 1fr 84px;
+    padding: 18px;
+  }
+  .ha-wrap details.mile > summary {
+    grid-template-columns: 52px 1fr 20px;
+    gap: 12px;
+  }
+  .ha-wrap .mile-year {
+    width: 52px;
+    height: 52px;
+    font-size: 0.74rem;
+  }
+}
+
+.ha-wrap h2 {
+  border-top: none;
+  padding-top: 0;
+}
+
+.ha-wrap h3, .ha-wrap h4 {
+  color: var(--maroon);
+}
+
+.ha-wrap .intro h2 {
+  font-size: 1.35rem;
+}
+
+.ha-wrap #lessons {
+  margin-top: 64px;
+}
+
+.ha-wrap #lessons > h2, .ha-wrap .intro h2 {
+  scroll-margin-top: 24px;
+}
+
+.ha-wrap .chapter {
+  scroll-margin-top: 16px;
+}
+
+.ha-wrap .strip a, .ha-wrap .ti, .ha-wrap .toc a {
+  border-bottom: none;
+}
+
+.ha-wrap .strip a, .ha-wrap .strip a:hover {
+  color: var(--maroon);
+}
+
+.ha-wrap .strip a.c3, .ha-wrap .strip a.c8, .ha-wrap .strip a.c3:hover, .ha-wrap .strip a.c8:hover {
+  color: var(--paper);
+}
+
+.ha-wrap .strip a {
+  border-right: 2px solid var(--card);
+}
+
+.ha-wrap .gate {
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.ha-wrap .gate th {
+  background: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  text-align: center;
+  border-bottom: 2px solid var(--maroon);
+}
+
+.ha-wrap .gate td {
+  background: none;
+}
+
+.ha-wrap .gate td.o1 {
+  background: var(--terracotta);
+}
+
+.ha-wrap .hero {
+  margin-top: 0;
+}
+
+.ha-wrap .hero .standfirst {
+  margin-top: 0;
+}
+
+.ha-wrap p {
+  font-size: inherit;
+}
+</style>
+
+<div class="post-tags"><span class="post-tag">AI History</span><span class="post-tag">Fundamentals</span><span class="post-tag">Timeline</span></div>
+
+<div class="ha-wrap">
+<!-- ============================================================ -->
+<!-- Section : hero with a living network                         -->
+<!-- ============================================================ -->
+<header class="hero">
+  <p class="standfirst">From a small meeting in 1956 to the chatbot on your phone. 70 years of big promises, two crashes and a comeback.</p>
+  
+  <svg id="hero-net" class="hero-net" viewBox="0 0 720 150" aria-hidden="true"></svg>
+</header><!-- fin hero -->
+
+
+<!-- ============================================================ -->
+<!-- Section : introduction                                       -->
+<!-- ============================================================ -->
+<section class="intro">
+  <p class="lede">Most people met AI on 30 November 2022, the day ChatGPT was released. But AI was already 66 years old by then. People had called it a great success and a total failure, more than once.</p>
+
+  <div class="duo"><div>
+  <h2>What is AI?</h2>
+  <p>Artificial intelligence (AI) means getting computers to <strong>do things that normally need a human brain</strong>. Reading a photo. Translating a sentence. Playing chess. There is one funny catch. When a computer finally masters a task, people <strong>stop calling it "intelligent"</strong>. They just call it a tool. Apps that find your route began as AI research, and today nobody calls them AI.</p>
+
+  </div><div>
+  <h2>One big question</h2>
+  <p>Do you tell a computer <strong>exactly what to do, step by step</strong>? Or do you <strong>show it many examples</strong> and let it find the pattern itself? The history of AI is a long argument between these two answers.</p>
+  </div></div><!-- fin .duo -->
+
+  <figure>
+    <figcaption class="title">Two ways to teach a computer</figcaption>
+    <div class="flow-title">Way 1 · People write the rules</div>
+    <div class="flowrow">
+      <div class="box">New case<small>a patient's symptoms</small></div><span class="op">+</span>
+      <div class="box key">Rules written by people<small>if fever and rash, then...</small></div><span class="op">=</span>
+      <div class="box out">Answers</div>
+    </div>
+    <div class="flow-title">Way 2 · The computer learns from examples</div>
+    <div class="flowrow">
+      <div class="box">Many examples<small>10,000 past patients</small></div><span class="op">+</span>
+      <div class="box out">The known answers<small>what each one had</small></div><span class="op">=</span>
+      <div class="box key">Rules found by the computer</div>
+    </div>
+    <figcaption class="note">Rules came first and led until the 1980s. Learning took over in the 2010s. Today both ideas are used, often together.</figcaption>
+  </figure>
+
+  <h2>The story on one line</h2>
+  <p>Eight chapters, drawn in proportion to how long each one lasted. Choose one to open it.</p>
+  <figure>
+    <div class="tl2">
+      <div class="strip tl2-bar" aria-hidden="true">
+        <a class="c1 f1" href="#c1" tabindex="-1">1</a>
+        <a class="c2 f2" href="#c2" tabindex="-1">2</a>
+        <a class="c3 f3" href="#c3" tabindex="-1">3</a>
+        <a class="c4 f4" href="#c4" tabindex="-1">4</a>
+        <a class="c5x f5" href="#c5" tabindex="-1">5</a>
+        <a class="c6 f6" href="#c6" tabindex="-1">6</a>
+        <a class="c7 f7" href="#c7" tabindex="-1">7</a>
+        <a class="c8 f8" href="#c8" tabindex="-1">8</a>
+      </div>
+      <a class="ti up r1 al" href="#c1" style="--x:7.7%"><span class="lbl"><span class="t">Before the name</span><small>to 1955</small></span><span class="stem"></span></a>
+      <a class="ti dn r1 ac" href="#c2" style="--x:25.6%"><span class="lbl"><span class="t">A name and big promises</span><small>1956 to 1972</small></span><span class="stem"></span></a>
+      <a class="ti up r1 ac" href="#c3" style="--x:40.5%"><span class="lbl"><span class="t">The first winter</span><small>1973 to 1980</small></span><span class="stem"></span></a>
+      <a class="ti dn r1 ac" href="#c4" style="--x:49.4%"><span class="lbl"><span class="t">Rules go to work</span><small>1980 to 1987</small></span><span class="stem"></span></a>
+      <a class="ti up r1 ac" href="#c5" style="--x:67.9%"><span class="lbl"><span class="t">The quiet years</span><small>1987 to 2011</small></span><span class="stem"></span></a>
+      <a class="ti up r2 ac" href="#c5" style="--x:57.1%"><span class="lbl"><span class="t">The second winter</span><small>1987 to 1993</small></span><span class="stem"></span></a>
+      <a class="ti dn r1 ar" href="#c6" style="--x:85.1%"><span class="lbl"><span class="t">Deep learning takes over</span><small>2012 to 2016</small></span><span class="stem"></span></a>
+      <a class="ti up r2 ar" href="#c7" style="--x:91.7%"><span class="lbl"><span class="t">Language models arrive</span><small>2017 to 2022</small></span><span class="stem"></span></a>
+      <a class="ti dn r2 ar" href="#c8" style="--x:97.6%"><span class="lbl"><span class="t">AI for everyone</span><small>2022 to today</small></span><span class="stem"></span></a>
+    </div><!-- fin timeline -->
+    <ul class="legend">
+      <li><i style="background:var(--sand)"></i>Before the name</li>
+      <li><i style="background:var(--amber)"></i>Boom</li>
+      <li><i style="background:var(--teal)"></i>Winter</li>
+      <li><i style="background:var(--cyan-pale)"></i>Quiet progress</li>
+      <li><i style="background:var(--terracotta)"></i>Deep learning</li>
+      <li><i style="background:var(--maroon)"></i>Everyday AI</li>
+    </ul>
+  </figure>
+</section><!-- fin introduction -->
+
+
+<!-- ============================================================ -->
+<!-- Section : chapter 1, before the name                         -->
+<!-- ============================================================ -->
+<section class="chapter" id="c1" data-ch="1" data-label="Before the name" data-years="To 1955">
+  <details class="chap">
+  <summary class="band c1">
+    <div><div class="mono">Chapter 1</div><h2>Before the name</h2><div class="years">To 1955</div><p class="band-lede">People have dreamed of thinking machines for centuries.</p><span class="band-cue">3 events</span></div>
+    <svg class="band-art" viewBox="0 0 320 200" aria-hidden="true">
+      <g class="spin" style="transform-origin:96px 124px;transform-box:view-box">
+        <circle cx="96" cy="124" r="46" fill="none" stroke="#430C05" stroke-width="10" stroke-dasharray="12.05 12.05"/>
+        <circle cx="96" cy="124" r="42" fill="#430C05"/><circle cx="96" cy="124" r="15" fill="#E3D3C2"/>
+        <path d="M96 124h30M96 124l-22 22M96 124l-22-22" stroke="#E3D3C2" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g class="spin-r" style="transform-origin:178px 86px;transform-box:view-box">
+        <circle cx="178" cy="86" r="30" fill="none" stroke="#430C05" stroke-width="9" stroke-dasharray="9.2 9.2"/>
+        <circle cx="178" cy="86" r="28" fill="#D46F4D"/><circle cx="178" cy="86" r="10" fill="#E3D3C2"/>
+      </g>
+      <rect x="236" y="52" width="48" height="112" rx="24" fill="none" stroke="#430C05" stroke-width="5"/>
+      <rect x="230" y="160" width="60" height="14" fill="#430C05"/>
+      <path class="glow" d="M252 150V90q8-14 16 0v60" fill="none" stroke="#D46F4D" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </summary>
+  <div class="chap-body">
+
+
+  <!-- Section : cartes des étapes du chapitre 1 -->
+  <div class="miles">
+<details class="mile" name="c1" id="m1770" open>
+  <summary><span class="mile-year">1770</span><span class="mile-head"><span class="mile-title">The Mechanical Turk</span><span class="mile-sub">The first famous fake AI</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>Wolfgang von Kempelen</strong>, a Hungarian inventor and civil servant at the court of Empress Maria Theresa of Austria.</dd>
+          <dt>What</dt><dd>A mannequin in a turban, seated behind a chess cabinet, that seems to play chess on its own. For decades it tours Europe and America and beats many opponents.</dd>
+          <dt>How</dt><dd>Before each show, the operator opened the cabinet's doors one after another so the audience could see gears and nobody inside. A human chess master, hidden on a sliding seat, moved the arm with levers.</dd>
+        </dl>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>The audience saw gears and an empty space, so it had to be a machine.</strong> The trick worked for 84 years.</p>
+        <p>And the question it raised, <em>is there really a machine here, or a human behind the curtain?</em>, comes back with every new AI.</p>
+      </aside>
+    </div>
+    <figure>
+    
+    <p class="fig-sub">Press the button to see how it really worked.</p>
+    <div class="split"><!-- Animation à gauche, explication à droite -->
+    <div id="turk">
+      <svg viewBox="0 0 320 230" role="img" aria-label="A wooden cabinet with a mannequin in a turban playing chess. When opened, a human player is revealed crouching inside." style="width:100%;max-width:230px;height:auto;display:block;margin:0 auto">
+        <rect x="40" y="150" width="240" height="70" rx="3" fill="#A9472A"/>
+        <rect x="52" y="160" width="216" height="50" fill="#430C05"/>
+        <!-- hidden player -->
+        <g class="turk-man">
+          <circle cx="116" cy="174" r="12" fill="#FFBF66"/>
+          <path d="M96 210c2-22 12-26 20-26s20 6 22 26z" fill="#FFBF66"/>
+          <path d="M126 184l40-16" stroke="#FFBF66" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="166" cy="168" r="4" fill="#FFBF66"/>
+          <path d="M170 166l-4-72" stroke="#E3D3C2" stroke-width="3" stroke-dasharray="3 4"/>
+        </g>
+        <!-- board and pieces -->
+        <rect x="58" y="136" width="204" height="14" fill="#6F564B"/>
+        <g fill="#FBF7F2"><rect x="66" y="128" width="30" height="8"/><rect x="126" y="128" width="30" height="8"/><rect x="186" y="128" width="30" height="8"/></g>
+        <g fill="#E3D3C2"><path d="M84 128l-4-16h12z"/><path d="M200 128l-4-20h12z"/></g>
+        <!-- mannequin -->
+        <circle cx="240" cy="42" r="16" fill="#FBF7F2" stroke="#430C05" stroke-width="3"/>
+        <path d="M226 32q14-26 28 0z" fill="#D46F4D"/><rect x="236" y="18" width="8" height="8" fill="#FFBF66"/>
+        <path d="M218 128q-2-60 22-72q24 12 22 72z" fill="#D46F4D" stroke="#430C05" stroke-width="3"/>
+        <g class="turk-arm"><path d="M226 78l-60 44" stroke="#430C05" stroke-width="9" stroke-linecap="round"/><circle cx="164" cy="124" r="6" fill="#FBF7F2" stroke="#430C05" stroke-width="3"/></g>
+        <!-- front door -->
+        <g class="turk-door">
+          <rect x="52" y="160" width="216" height="50" fill="#D46F4D" stroke="#430C05" stroke-width="3"/>
+          <rect x="62" y="170" width="196" height="30" fill="none" stroke="#430C05" stroke-width="2"/>
+          <circle cx="248" cy="185" r="5" fill="#430C05"/>
+        </g>
+      </svg>
+      <div style="text-align:center;margin-top:8px"><button class="btn" id="turk-btn" type="button" aria-pressed="false">Open the cabinet</button></div>
+    </div><!-- fin #turk -->
+    <div style="font-size:0.95rem;line-height:1.6;color:var(--ink)">A skilled chess player sat curled up inside the cabinet and moved the arm with levers. The machine burned in a fire in 1854. Later, Amazon named its website for small paid online tasks after it. You will meet that website again in chapter 5.</div>
+    </div><!-- fin .split -->
+  </figure>
+  </div>
+</details><!-- fin 1770 -->
+<details class="mile" name="c1" id="m1943">
+  <summary><span class="mile-year">1943</span><span class="mile-head"><span class="mile-title">The first artificial neuron</span><span class="mile-sub">The brain described as a logic circuit</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>Warren McCulloch</strong>, a neuroscientist who studied how the brain works, and <strong>Walter Pitts</strong>, a self-taught logician (an expert in the rules of correct reasoning), then barely 20 years old.</dd>
+          <dt>What</dt><dd>The <strong>McCulloch-Pitts neuron</strong>, also called a <strong>Threshold Logic Unit</strong>. It receives signals, adds them up, and outputs <strong>1</strong> (it fires) if the total reaches a threshold, otherwise <strong>0</strong>. Their paper, <em>A Logical Calculus of the Ideas Immanent in Nervous Activity</em>, appears in 1943.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">Same neuron, two settings</div>
+          <table class="gate">
+            <thead><tr><th>Input A</th><th>Input B</th><th>Threshold 2</th><th>Threshold 1</th></tr></thead>
+            <tbody><tr><td>0</td><td>0</td><td class="o0">0</td><td class="o0">0</td></tr><tr><td>0</td><td>1</td><td class="o0">0</td><td class="o1">1</td></tr><tr><td>1</td><td>0</td><td class="o0">0</td><td class="o1">1</td></tr><tr><td>1</td><td>1</td><td class="o1">1</td><td class="o1">1</td></tr></tbody>
+            <tfoot><tr><td colspan="2"></td><td>= AND</td><td>= OR</td></tr></tfoot>
+          </table>
+          <p class="small">The neuron adds its inputs and fires only if the sum reaches its threshold. A "veto" input that blocks firing gives NOT.</p>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p>AND, OR and NOT are older than computers: they come from the logic of George Boole, in the 19th century. <strong>The wow is that McCulloch and Pitts proved a network of such simple on/off cells can compute any logical function.</strong> The brain, seen as a circuit, can do logic.</p>
+        <p>Limit: this neuron has fixed settings and <strong>cannot learn</strong>. Learning arrives with the perceptron, in 1958.</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin 1943 -->
+<details class="mile" name="c1" id="m1950">
+  <summary><span class="mile-year">1950</span><span class="mile-head"><span class="mile-title">Turing's imitation game</span><span class="mile-sub">Can machines think? Turing changes the question</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>Alan Turing</strong>, a British mathematician. During the Second World War he helped break the German Enigma code at Bletchley Park. In 1936 he had described the <strong>Turing machine</strong>, the abstract model of every computer.</dd>
+          <dt>What</dt><dd>The paper <em>Computing Machinery and Intelligence</em>, in the journal <em>Mind</em>, proposes the <strong>imitation game</strong>, later called the <strong>Turing test</strong>.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">How the game works</div>
+          <div class="flowrow">
+            <div class="box" style="flex:1 1 5rem">Judge<small>types questions</small></div><span class="op">⇄</span>
+            <div class="box" style="flex:1 1 5rem">Partner A<small>hidden</small></div>
+            <div class="box" style="flex:1 1 5rem">Partner B<small>hidden</small></div><span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">Which one is the machine?</div>
+          </div>
+          <p class="small">One partner is a person, the other a machine. If the judge cannot reliably tell them apart, the machine shows intelligent behaviour.</p>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>Turing sidesteps an endless debate.</strong> Instead of asking what "thinking" is, he tests what the machine does.</p>
+        <p>He predicted that around the year 2000, machines would fool an average judge <strong>30% of the time</strong> after five minutes of questions.</p>
+        <p>He also suggested not building an adult mind but a <strong>"child machine"</strong>, and teaching it: the idea of machine learning, years before the words existed.</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin 1950 -->
+  </div><!-- fin .miles -->
+
+  </div><!-- fin .chap-body -->
+  </details><!-- fin .chap -->
+</section><!-- fin chapter 1 -->
+
+
+<!-- ============================================================ -->
+<!-- Section : chapter 2, a name and big promises                 -->
+<!-- ============================================================ -->
+<section class="chapter" id="c2" data-ch="2" data-label="A name and big promises" data-years="1956 to 1972">
+  <details class="chap">
+  <summary class="band c2">
+    <div><div class="mono">Chapter 2</div><h2>A name and big promises</h2><div class="years">1956 to 1972</div><p class="band-lede">The field began with a request for money and a very optimistic plan.</p><span class="band-cue">4 events</span></div>
+    <svg class="band-art" viewBox="0 0 320 200" aria-hidden="true">
+      <g fill="#430C05">
+        <rect x="20" y="52" width="20" height="20"/><rect x="46" y="52" width="20" height="20" opacity="0.35"/><rect x="72" y="52" width="20" height="20"/>
+        <rect x="20" y="82" width="20" height="20" opacity="0.35"/><rect x="46" y="82" width="20" height="20"/><rect x="72" y="82" width="20" height="20" opacity="0.35"/>
+        <rect x="20" y="112" width="20" height="20"/><rect x="46" y="112" width="20" height="20" opacity="0.35"/><rect x="72" y="112" width="20" height="20"/>
+      </g>
+      <g fill="none" stroke="#430C05" stroke-width="2.5">
+        <path d="M96 62L206 100"/><path d="M96 92L206 100"/><path d="M96 122L206 100"/><path d="M96 62L206 100" stroke-width="0"/>
+      </g>
+      <g fill="none" stroke="#D46F4D" stroke-width="4" stroke-linecap="round" pathLength="100">
+        <path class="pulse-line" pathLength="100" d="M96 62L206 100"/><path class="pulse-line" pathLength="100" style="animation-delay:-1.2s" d="M96 92L206 100"/><path class="pulse-line" pathLength="100" style="animation-delay:-2.4s" d="M96 122L206 100"/>
+      </g>
+      <circle cx="226" cy="100" r="26" fill="#430C05"/><circle class="glow" cx="226" cy="100" r="9" fill="#FFBF66"/>
+      <path d="M254 100h40" stroke="#430C05" stroke-width="4"/><path d="M286 90l12 10l-12 10" fill="none" stroke="#430C05" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </summary>
+  <div class="chap-body">
+
+
+  <!-- Section : cartes des étapes du chapitre 2 -->
+  <div class="miles">
+<details class="mile" name="c2" id="m1956" open>
+  <summary><span class="mile-year">1956</span><span class="mile-head"><span class="mile-title">The Dartmouth workshop</span><span class="mile-sub">Artificial intelligence gets its name</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>John McCarthy</strong>, <strong>Marvin Minsky</strong>, <strong>Nathaniel Rochester</strong> and <strong>Claude Shannon</strong>.</dd>
+          <dt>What</dt><dd>In 1955 they ask the Rockefeller Foundation to fund a two-month summer workshop. The request is the first document to use the words <strong>"artificial intelligence"</strong>. The workshop takes place at Dartmouth College in summer 1956.</dd>
+          <dt>How</dt><dd>About ten researchers come and go over the weeks. <strong>Allen Newell</strong> and <strong>Herbert Simon</strong> bring the <strong>Logic Theorist</strong>, often called the first AI program: it proves maths theorems by searching through possible reasoning steps.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">The bet written in 1955</div>
+          <div class="flowrow">
+            <div class="box " style="flex:1 1 5rem">Describe<small>learning, precisely</small></div>
+            <span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">Program it<small>step by step</small></div>
+            <span class="op">→</span>
+            <div class="box key" style="flex:1 1 5rem">A machine<small>that simulates it</small></div>
+          </div>
+          <p class="small">The proposal's premise: every aspect of intelligence can be described so precisely that a machine can be made to simulate it.</p>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p>No big breakthrough came out of the summer. <strong>What came out was a name and a community</strong>, and that was enough to start a field.</p>
+        <p>The Logic Theorist, written with Cliff Shaw, found a <strong>shorter proof</strong> of one theorem than the one printed in <em>Principia Mathematica</em>, a famous maths book. A program had not just copied humans: on this one point, it had done better.</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin m1956 -->
+<details class="mile" name="c2" id="m1958">
+  <summary><span class="mile-year">1958</span><span class="mile-head"><span class="mile-title">The perceptron</span><span class="mile-sub">The first artificial neuron that learns</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>Frank Rosenblatt</strong>, a psychologist at the Cornell Aeronautical Laboratory, funded by the US Navy.</dd>
+          <dt>What</dt><dd>A <strong>single artificial neuron</strong> that adjusts how much importance it gives to each clue. First simulated on an IBM 704 computer, then built as a dedicated machine.</dd>
+          <dt>How</dt><dd>It learns to tell cards marked on the left from cards marked on the right.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">How it works</div>
+          <div class="flowrow">
+            <div class="box " style="flex:1 1 5rem">Weigh<small>each clue</small></div>
+            <span class="op">→</span>
+            <div class="box " style="flex:1 1 5rem">Add up<small>the total</small></div>
+            <span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">Compare<small>with a limit</small></div>
+            <span class="op">→</span>
+            <div class="box key" style="flex:1 1 5rem">Correct<small>after a mistake</small></div>
+          </div>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>Nobody tells it the rule. It finds it from its mistakes.</strong> After each wrong answer it changes its weights a little. This is still the heart of how AI learns today.</p>
+        <p>The excitement was huge: in 1958 the Navy told the press it hoped the machine would one day walk, talk, see, write and be aware of its own existence (The New York Times).</p>
+      </aside>
+    </div>
+    <p style="margin:18px 0 0">Try it yourself: <strong>is this animal a bird?</strong></p>
+    <figure>
+    <figcaption class="title">One neuron, three clues</figcaption>
+    <p class="fig-sub">Tick the clues and move the weights. Watch the total compared with the limit of 1.</p>
+    <div class="play">
+      <div class="in-row"><label class="chk"><input type="checkbox" id="in0" checked> Has feathers</label><div class="wt"><input type="range" id="w0" min="-1" max="1" step="0.1" value="0.9" aria-label="Weight for feathers"><span id="w0v">0.9</span></div></div>
+      <div class="in-row"><label class="chk"><input type="checkbox" id="in1" checked> Has wings</label><div class="wt"><input type="range" id="w1" min="-1" max="1" step="0.1" value="0.6" aria-label="Weight for wings"><span id="w1v">0.6</span></div></div>
+      <div class="in-row"><label class="chk"><input type="checkbox" id="in2"> Barks</label><div class="wt"><input type="range" id="w2" min="-1" max="1" step="0.1" value="-1" aria-label="Weight for barking"><span id="w2v">-1.0</span></div></div>
+    </div>
+    <div class="meter" aria-hidden="true"><div class="fill" id="fill"></div><div class="thr"></div></div>
+    <div class="meter-labels" aria-hidden="true"><span style="--p:0%">-2</span><span style="--p:50%">0</span><span style="--p:75%">1 (the limit)</span><span style="--p:100%">2</span></div>
+    <div class="verdict" aria-live="polite"><span id="verdict">Bird</span><span id="sumtxt">total 1.5</span></div>
+    <figcaption class="note">Today's networks are made of millions or billions of these units. Each one does this same small sum.</figcaption>
+  </figure>
+  </div>
+</details><!-- fin m1958 -->
+<details class="mile" name="c2" id="m1966a">
+  <summary><span class="mile-year">1966</span><span class="mile-head"><span class="mile-title">ELIZA</span><span class="mile-sub">A therapist that understood nothing</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>Joseph Weizenbaum</strong>, a computer scientist at MIT.</dd>
+          <dt>What</dt><dd>A short program that imitates a psychotherapist.</dd>
+          <dt>How</dt><dd>It spots keywords in your sentence and turns them back into a question. <strong>It understands nothing.</strong></dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">One trick, repeated</div>
+          <div class="flowrow">
+            <div class="box " style="flex:1 1 5rem">You<small>I am sad</small></div>
+            <span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">Spot<small>"I am ..."</small></div>
+            <span class="op">→</span>
+            <div class="box key" style="flex:1 1 5rem">Reply<small>Why do you say you are sad?</small></div>
+          </div>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>People opened up to it anyway.</strong> Weizenbaum's own secretary, who had watched him build it, asked him to leave the room so she could talk to it in private.</p>
+        <p>Why it matters: a few simple tricks are enough to make us feel heard. Weizenbaum was troubled by this, and later wrote a book warning about it.</p>
+      </aside>
+    </div>
+    <figure>
+    <figcaption class="title">Chat with a mini ELIZA</figcaption>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <form class="chat-form" id="chat-form"><input id="chat-in" type="text" autocomplete="off" placeholder="Type something, then press Enter" aria-label="Your message"><button class="btn" type="submit">Send</button></form>
+    <div class="chips" id="chips"></div>
+    <figcaption class="note">About a dozen simple rules, written for this page in the spirit of the 1966 original. It has no idea what you mean.</figcaption>
+  </figure>
+  </div>
+</details><!-- fin m1966a -->
+<details class="mile" name="c2" id="m1969">
+  <summary><span class="mile-year">1969</span><span class="mile-head"><span class="mile-title">The book Perceptrons</span><span class="mile-sub">A proof that cooled a whole line of research</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>Marvin Minsky</strong> and <strong>Seymour Papert</strong> at MIT.</dd>
+          <dt>What</dt><dd>They prove that a single neuron <strong>cannot learn certain simple patterns</strong>, such as XOR: answer 1 only when exactly one of the two inputs is 1.</dd>
+          <dt>How</dt><dd>A single neuron can only split cases with one straight line. XOR needs more than that.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">XOR: the pattern one neuron cannot learn</div>
+          <svg viewBox="0 0 200 170" role="img" aria-label="Four points on a square. The two points that should answer 1 sit on one diagonal, the two that should answer 0 on the other. No single straight line separates them." style="width:100%;max-width:220px;height:auto;display:block;margin:0 auto">
+            <path d="M40 20V135H175" fill="none" stroke="#6F564B" stroke-width="1.5"/>
+            <path d="M25 70L170 150" stroke="#A9472A" stroke-width="2" stroke-dasharray="5 5"/>
+            <g fill="#FFFFFF" stroke="#430C05" stroke-width="2.5"><circle cx="55" cy="120" r="11"/><circle cx="150" cy="35" r="11"/></g>
+            <g fill="#D46F4D" stroke="#430C05" stroke-width="2.5"><circle cx="55" cy="35" r="11"/><circle cx="150" cy="120" r="11"/></g>
+            <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#430C05" text-anchor="middle"><text x="55" y="124">0</text><text x="150" y="39">0</text><text x="55" y="39">1</text><text x="150" y="124">1</text></g>
+            <text x="108" y="164" font-family="Inter, sans-serif" font-size="11" fill="#6F564B" text-anchor="middle">any straight line gets one wrong</text>
+          </svg>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>A toy problem a child can solve stopped the star machine of the time.</strong> The book is widely blamed for the drop in funding for neural networks.</p>
+        <p>The way out was to stack neurons in several layers. The hard part, training those layers, spread widely only in 1986 (chapter 4).</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin m1969 -->
+  </div><!-- fin .miles -->
+
+
+  </div><!-- fin .chap-body -->
+  </details><!-- fin .chap -->
+</section><!-- fin chapter 2 -->
+
+
+<!-- ============================================================ -->
+<!-- Section : chapter 3, first winter                            -->
+<!-- ============================================================ -->
+<section class="chapter" id="c3" data-ch="3" data-label="The first winter" data-years="1973 to 1980">
+  <details class="chap">
+  <summary class="band c3">
+    <div><div class="mono">Chapter 3</div><h2>The first winter</h2><div class="years">1973 to 1980</div><p class="band-lede">Then reality hit.</p><span class="band-cue">1 event</span></div>
+    <svg class="band-art" viewBox="0 0 320 200" aria-hidden="true">
+      <rect x="82" y="84" width="156" height="94" rx="8" fill="none" stroke="#FBF7F2" stroke-width="4"/>
+      <rect x="96" y="98" width="128" height="62" fill="#FBF7F2" opacity="0.12"/>
+      <path d="M108 116h60M108 130h40M108 144h70" stroke="#08C5D1" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+      <rect class="glow" x="190" y="142" width="10" height="4" fill="#08C5D1"/>
+      <path d="M130 178h60l10 14H120z" fill="#FBF7F2"/>
+      <path d="M82 84q78-22 156 0" fill="none" stroke="#FBF7F2" stroke-width="10" stroke-linecap="round"/>
+      <g class="snow" id="snow" fill="#FBF7F2"></g>
+    </svg>
+  </summary>
+  <div class="chap-body">
+
+
+  <!-- Section : cartes des étapes du chapitre 3 -->
+  <div class="miles">
+<details class="mile" name="c3" id="m1973" open>
+  <summary><span class="mile-year">1973</span><span class="mile-head"><span class="mile-title">The Lighthill report</span><span class="mile-sub">The review that said the promises were not kept</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>Sir James Lighthill</strong>, a British mathematician, asked by the UK Science Research Council.</dd>
+          <dt>What</dt><dd>A review of AI research. His verdict: the field has <strong>failed to deliver on its big promises</strong>. <strong>Most British AI funding is cut.</strong></dd>
+          <dt>How</dt><dd>His main argument is the <strong>combinatorial explosion</strong>: possibilities grow so fast that methods which work on tiny problems collapse on real ones.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">Possible chess games</div>
+          <table class="gate"><thead><tr><th>Moves by each player</th><th>Possible games</th></tr></thead><tbody><tr><td>1</td><td>400</td></tr><tr><td>2</td><td>197,281</td></tr><tr><td>3</td><td>119 million</td></tr></tbody></table>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>Look at chess.</strong> After one move by each player there are 400 possible games. After only three moves each, there are about 119 million.</p>
+        <p>A faster computer barely helps: each extra move multiplies the work again. The argument was so serious that the BBC broadcast a debate about it, with AI researchers facing Lighthill. In the US, DARPA, a major funder, cut back too.</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin m1973 -->
+  </div><!-- fin .miles -->
+
+  <h4 class="sub">What an AI winter means</h4>
+  <p>People later called this period an <strong>"AI winter"</strong>. Three walls stood in the way:</p>
+  <ul class="bul"><li><strong>Toy problems only.</strong> A few blocks, a few chess moves, a tiny vocabulary.</li><li><strong>Too many possibilities.</strong> A method that worked with 10 objects failed with 100.</li><li><strong>Weak computers.</strong> A phone today has thousands of times more memory than a typical research computer of that time.</li></ul>
+  <p>Research did not stop. Quiet work went on: logic, ways to store knowledge, and the first programs that captured what human experts know.</p>
+
+  </div><!-- fin .chap-body -->
+  </details><!-- fin .chap -->
+</section><!-- fin chapter 3 -->
+
+
+<!-- ============================================================ -->
+<!-- Section : chapter 4, rules go to work                        -->
+<!-- ============================================================ -->
+<section class="chapter" id="c4" data-ch="4" data-label="Rules go to work" data-years="1980 to 1987">
+  <details class="chap">
+  <summary class="band c4">
+    <div><div class="mono">Chapter 4</div><h2>Rules go to work</h2><div class="years">1980 to 1987</div><p class="band-lede">For the first time, AI made companies money.</p><span class="band-cue">2 events</span></div>
+    <svg class="band-art" viewBox="0 0 320 200" aria-hidden="true">
+      <g transform="rotate(-4 100 60)"><rect x="24" y="26" width="170" height="52" fill="#FBF7F2" stroke="#430C05" stroke-width="3"/><text x="38" y="58" font-family="JetBrains Mono, Consolas, monospace" font-size="16" font-weight="700" fill="#430C05">IF fever + rash</text></g>
+      <g transform="rotate(3 210 140)"><rect x="110" y="118" width="190" height="52" fill="#430C05"/><text x="124" y="150" font-family="JetBrains Mono, Consolas, monospace" font-size="16" font-weight="700" fill="#FFBF66">THEN measles?</text></g>
+      <path class="flow" d="M70 84C70 108 90 130 106 140" fill="none" stroke="#D46F4D" stroke-width="4" stroke-linecap="round"/>
+      <path d="M98 132l12 10l-14 4" fill="none" stroke="#D46F4D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </summary>
+  <div class="chap-body">
+
+
+  <!-- Section : cartes des étapes du chapitre 4 -->
+  <div class="miles">
+<details class="mile" name="c4" id="m1980" open>
+  <summary><span class="mile-year">1980</span><span class="mile-head"><span class="mile-title">XCON, an expert system</span><span class="mile-sub">A program made of rules saves real money</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>John McDermott</strong> (Carnegie Mellon University) for the computer maker <strong>DEC</strong>.</dd>
+          <dt>What</dt><dd>It checks orders for DEC's VAX computers, which can be assembled in thousands of ways, and decides which parts are needed.</dd>
+          <dt>How</dt><dd>It is an <strong>expert system</strong>: thousands of <strong>"if this, then that" rules</strong> written with the company's technicians.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">One rule among thousands (simplified example)</div>
+          <div class="flowrow">
+            <div class="box " style="flex:1 1 5rem">IF<small>this disk drive is ordered</small></div>
+            <span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">AND<small>no cable is listed</small></div>
+            <span class="op">→</span>
+            <div class="box key" style="flex:1 1 5rem">THEN<small>add the right cable</small></div>
+          </div>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>AI stopped being a lab demo and became a line in the accounts.</strong> DEC says it saved tens of millions of dollars a year, and by 1986 it had processed about 80,000 orders with 95 to 98% accuracy.</p>
+        <p>The idea: you do not need a general mind. One narrow job, described rule by rule, is already worth a fortune. The weakness: someone must write and update every rule.</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin m1980 -->
+<details class="mile" name="c4" id="m1986">
+  <summary><span class="mile-year">1986</span><span class="mile-head"><span class="mile-title">Backpropagation</span><span class="mile-sub">How a deep network learns from its mistakes</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>David Rumelhart</strong>, <strong>Geoffrey Hinton</strong> and <strong>Ronald Williams</strong>, in the journal <em>Nature</em>.</dd>
+          <dt>What</dt><dd>A practical way to <strong>train networks with several layers</strong>.</dd>
+          <dt>How</dt><dd>After each answer, the error is measured at the output and sent backward, to adjust every connection a little.</dd>
+        </dl>
+        
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>Every connection gets its own share of the blame.</strong> The method works out how much each one contributed to the error, even those buried in the middle of the network.</p>
+        <p>It answers the wall of 1969: with several layers, XOR becomes easy. Similar ideas existed earlier. The 1986 paper made them famous, and almost every neural network is still trained this way.</p>
+      </aside>
+    </div>
+    <figure>
+    <figcaption class="title">Backpropagation: learning from mistakes</figcaption>
+    <p class="fig-sub">First the network gives an answer (blue). Then the size of the error travels backward (orange), and each connection is adjusted a little.</p>
+    <svg id="bp" viewBox="0 0 600 250" role="img" aria-label="A small network. A signal flows forward to an output, then the error flows back through the layers to adjust connections." style="width:100%;height:auto;display:block"></svg>
+  </figure>
+  </div>
+</details><!-- fin m1986 -->
+  </div><!-- fin .miles -->
+
+
+  </div><!-- fin .chap-body -->
+  </details><!-- fin .chap -->
+</section><!-- fin chapter 4 -->
+
+
+<!-- ============================================================ -->
+<!-- Section : chapter 5, the quiet years                         -->
+<!-- ============================================================ -->
+<section class="chapter" id="c5" data-ch="5" data-label="The quiet years" data-years="1987 to 2011">
+  <details class="chap">
+  <summary class="band c5b">
+    <div><div class="mono">Chapter 5</div><h2>The quiet years</h2><div class="years">1987 to 2011</div><p class="band-lede">The second winter made people avoid the word AI. The work went on under other names.</p><span class="band-cue">3 events</span></div>
+    <svg class="band-art" viewBox="0 0 320 200" aria-hidden="true"><g id="mosaic"></g></svg>
+  </summary>
+  <div class="chap-body">
+
+
+  <!-- Section : cartes des étapes du chapitre 5 -->
+  <div class="miles">
+<details class="mile" name="c5" id="m1987" open>
+  <summary><span class="mile-year">1987</span><span class="mile-head"><span class="mile-title">The second winter</span><span class="mile-sub">The market for AI machines collapses</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd>Companies that had bet on expert systems and special AI computers.</dd>
+          <dt>What</dt><dd>The market for those computers collapses in 1987. This second winter lasts until about 1993.</dd>
+          <dt>How</dt><dd>Ordinary desktop computers became able to run AI programs. Rule-based programs proved <strong>hard to maintain</strong>.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">Why rules break</div>
+          <div class="flowrow">
+            <div class="box " style="flex:1 1 5rem">New case<small>not planned</small></div>
+            <span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">No rule<small>fits</small></div>
+            <span class="op">→</span>
+            <div class="box key" style="flex:1 1 5rem">Strange answer<small>or none</small></div>
+          </div>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>Success on one narrow job did not grow into intelligence.</strong> A program that knows everything about one disease has no idea what to do with a case outside it.</p>
+        <p>So researchers changed their words. In 2005 the New York Times reported that many scientists still avoided "artificial intelligence" so as not to look like dreamers. They said "machine learning" or "data analysis". Their work gave us spam filters, voice recognition and better web search.</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin m1987 -->
+<details class="mile" name="c5" id="m1997">
+  <summary><span class="mile-year">1997</span><span class="mile-head"><span class="mile-title">Deep Blue beats Kasparov</span><span class="mile-sub">The chess match everyone remembers</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>IBM</strong>'s chess supercomputer against world champion <strong>Garry Kasparov</strong>, in New York.</dd>
+          <dt>What</dt><dd>In May 1997, Deep Blue wins the six-game match <strong>3.5 to 2.5</strong>.</dd>
+          <dt>How</dt><dd>It does not learn and does not understand chess. It <strong>searches very fast</strong>, about 200 million positions per second, and scores them with rules written with grandmasters.</dd>
+        </dl>
+        
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>A bug may have looked like genius.</strong> In game 1, a software fault made Deep Blue play a random legal move. According to its engineers, Kasparov searched for a deep meaning in it.</p>
+        <p>In game 2, a quiet move seemed so human that Kasparov suspected someone was helping the machine. IBM did not share the logs.</p>
+      </aside>
+    </div>
+    <figure>
+    <figcaption class="title">Chess positions examined since you opened this page</figcaption>
+    <div class="counter" id="counter">0</div>
+    <figcaption class="note">Deep Blue checked about 200 million positions per second, scored with rules from chess grandmasters.</figcaption>
+  </figure>
+  </div>
+</details><!-- fin m1997 -->
+<details class="mile" name="c5" id="m2009">
+  <summary><span class="mile-year">2009</span><span class="mile-head"><span class="mile-title">ImageNet</span><span class="mile-sub">Giving machines enough examples to learn from</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>Fei-Fei Li</strong> and her team, started at Princeton.</dd>
+          <dt>What</dt><dd>A giant collection of labelled photos: more than 14 million once complete.</dd>
+          <dt>How</dt><dd>Photos come from the web. People paid online, on <strong>Amazon Mechanical Turk</strong>, say what each one shows.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">Three ingredients come together</div>
+          <div class="flowrow">
+            <div class="box " style="flex:1 1 5rem">Data<small>ImageNet, 2009</small></div>
+            <span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">Chips<small>video game graphics cards</small></div>
+            <span class="op">→</span>
+            <div class="box key" style="flex:1 1 5rem">Methods<small>deeper networks, 2006</small></div>
+          </div>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>About 49,000 people from 167 countries did the labelling.</strong> Behind the machine, once again, there were humans, on a website named after the fake chess player of 1770.</p>
+        <p>The bold idea was that better data, not only better methods, would unlock progress. Three years later, it did.</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin m2009 -->
+  </div><!-- fin .miles -->
+
+
+  </div><!-- fin .chap-body -->
+  </details><!-- fin .chap -->
+</section><!-- fin chapter 5 -->
+
+
+<!-- ============================================================ -->
+<!-- Section : chapter 6, deep learning takes over                -->
+<!-- ============================================================ -->
+<section class="chapter" id="c6" data-ch="6" data-label="Deep learning takes over" data-years="2012 to 2016">
+  <details class="chap">
+  <summary class="band c6">
+    <div><div class="mono">Chapter 6</div><h2>Deep learning takes over</h2><div class="years">2012 to 2016</div><p class="band-lede">One contest in September 2012 changed everything.</p><span class="band-cue">2 events</span></div>
+    <svg class="band-art" viewBox="0 0 320 200" aria-hidden="true">
+      <polygon points="24,60 76,44 76,164 24,180" fill="#FBF7F2"/>
+      <polygon points="104,76 148,63 148,151 104,164" fill="#FBF7F2" opacity="0.85"/>
+      <polygon points="176,92 208,83 208,141 176,150" fill="#FBF7F2" opacity="0.7"/>
+      <polygon points="232,106 256,99 256,133 232,140" fill="#FBF7F2" opacity="0.55"/>
+      <g class="scan"><rect x="36" y="64" width="28" height="28" fill="none" stroke="#430C05" stroke-width="3"/></g>
+      <g fill="none" stroke="#430C05" stroke-width="3" stroke-linecap="round">
+        <path class="flow" d="M76 100L104 112"/><path class="flow" d="M148 110L176 118"/><path class="flow" d="M208 118L232 122"/><path class="flow" d="M256 120L284 120"/>
+      </g>
+      <circle cx="294" cy="120" r="12" fill="#430C05"/><circle class="glow" cx="294" cy="120" r="5" fill="#FFBF66"/>
+    </svg>
+  </summary>
+  <div class="chap-body">
+
+
+  <!-- Section : cartes des étapes du chapitre 6 -->
+  <div class="miles">
+<details class="mile" name="c6" id="m2012" open>
+  <summary><span class="mile-year">2012</span><span class="mile-head"><span class="mile-title">AlexNet wins ImageNet</span><span class="mile-sub">The day neural networks took the lead</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>Alex Krizhevsky</strong>, <strong>Ilya Sutskever</strong> and their professor <strong>Geoffrey Hinton</strong>, University of Toronto.</dd>
+          <dt>What</dt><dd>A deep neural network that names what is in a photo, among 1,000 categories.</dd>
+          <dt>How</dt><dd>It is trained on <strong>two video game graphics cards</strong>, reportedly in Krizhevsky's bedroom.</dd>
+        </dl>
+        
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>It did not win by a nose: 15.3% errors against 26.2% for the runner-up.</strong> In a contest where progress came a point or two at a time, that was a shock.</p>
+        <p>Nobody told it what an ear or a wheel looks like. It learned that itself from over a million photos. Within two years, almost every serious team used a neural network.</p>
+      </aside>
+    </div>
+    <figure>
+    <figcaption class="title">The ImageNet contest, error rate by year</figcaption>
+    <p class="fig-sub">How often the right answer was missing from the program's five best guesses. Lower is better.</p>
+    <div class="bars" style="margin-top:28px">
+      <div class="refline" style="left:calc(var(--lab) + var(--gap) + (100% - var(--lab) - var(--gap)) * 0.17)"><span>human: 5%</span></div>
+      <div class="bar-row"><div class="bar-label">2010<small>older methods</small></div><div class="bar-track"><div class="bar maroon" style="width:94%">28.2%</div></div></div>
+      <div class="bar-row"><div class="bar-label">2011<small>older methods</small></div><div class="bar-track"><div class="bar maroon" style="width:86%">25.8%</div></div></div>
+      <div class="bar-row"><div class="bar-label">2012<small>AlexNet</small></div><div class="bar-track"><div class="bar" style="width:51%">15.3%</div></div></div>
+      <div class="bar-row"><div class="bar-label">2013<small>neural nets</small></div><div class="bar-track"><div class="bar" style="width:39%">11.7%</div></div></div>
+      <div class="bar-row"><div class="bar-label">2014<small>GoogLeNet</small></div><div class="bar-track"><div class="bar" style="width:22.3%">6.7%</div></div></div>
+      <div class="bar-row"><div class="bar-label">2015<small>ResNet</small></div><div class="bar-track"><div class="bar" style="width:12%;min-width:3.2rem">3.6%</div></div></div>
+    </div>
+    <figcaption class="note">The dashed line is a trained person, about 5%. This level comes from researcher Andrej Karpathy, who tested himself in 2014 after practising. The figures are the results of each year's winner, rounded.</figcaption>
+  </figure>
+  </div>
+</details><!-- fin m2012 -->
+<details class="mile" name="c6" id="m2016">
+  <summary><span class="mile-year">2016</span><span class="mile-head"><span class="mile-title">AlphaGo beats Lee Sedol</span><span class="mile-sub">The match in Seoul</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>DeepMind</strong>, a London lab bought by Google, against <strong>Lee Sedol</strong>, 18-time world champion of Go.</dd>
+          <dt>What</dt><dd>In March 2016, AlphaGo wins <strong>4 games to 1</strong>.</dd>
+          <dt>How</dt><dd>It combines deep neural networks with a search through possible moves, after learning from human games and then playing against itself.</dd>
+        </dl>
+        
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>Move 37 of game 2 looked like a mistake.</strong> AlphaGo itself judged that a human would play it about one time in 10,000. It helped win the game.</p>
+        <p>Go has more possible positions than there are atoms in the observable universe, so brute force is hopeless. Many experts expected to wait another ten years. In game 4, Lee answered with a brilliant move 78 and won.</p>
+      </aside>
+    </div>
+    <figure>
+    <div class="split">
+      <svg id="go" viewBox="0 0 240 240" role="img" aria-label="A Go board with one point on the fifth line highlighted by a pulsing ring" style="width:100%;max-width:260px;height:auto;display:block;margin:0 auto"></svg>
+      <div>
+        <figcaption class="title">Move 37</figcaption>
+        <p class="fig-sub" style="margin:0">A move on the fifth line from the edge, a spot professionals rarely choose so early. AlphaGo itself estimated that a human would play it about one time in 10,000.</p>
+      </div>
+    </div>
+    <figcaption class="note">Simplified board. The ring shows the kind of spot involved, not the real position.</figcaption>
+  </figure>
+  </div>
+</details><!-- fin m2016 -->
+  </div><!-- fin .miles -->
+
+
+  </div><!-- fin .chap-body -->
+  </details><!-- fin .chap -->
+</section><!-- fin chapter 6 -->
+
+
+<!-- ============================================================ -->
+<!-- Section : chapter 7, one design, then scale                  -->
+<!-- ============================================================ -->
+<section class="chapter" id="c7" data-ch="7" data-label="Language models arrive" data-years="2017 to 2022">
+  <details class="chap">
+  <summary class="band c7">
+    <div><div class="mono">Chapter 7</div><h2>Language models arrive</h2><div class="years">2017 to 2022</div><p class="band-lede">One idea from 2017, plus lots of computing power, gave us today's chatbots.</p><span class="band-cue">4 events</span></div>
+    <svg class="band-art" viewBox="0 0 320 200" aria-hidden="true">
+      <g fill="#430C05"><rect x="10" y="140" width="52" height="28" rx="4"/><rect x="70" y="140" width="52" height="28" rx="4"/><rect x="130" y="140" width="52" height="28" rx="4"/><rect x="190" y="140" width="52" height="28" rx="4"/><rect x="250" y="140" width="52" height="28" rx="4"/></g>
+      <g fill="none" stroke="#FBF7F2" stroke-width="3" stroke-linecap="round">
+        <path class="flow" d="M36 136Q96 30 156 136"/><path class="flow" d="M96 136Q176 10 276 136"/><path class="flow" d="M156 136Q196 70 216 136"/><path class="flow" d="M36 136Q150 -10 276 136" opacity="0.5"/>
+      </g>
+    </svg>
+  </summary>
+  <div class="chap-body">
+
+
+  <!-- Section : cartes des étapes du chapitre 7 -->
+  <div class="miles">
+<details class="mile" name="c7" id="m2017" open>
+  <summary><span class="mile-year">2017</span><span class="mile-head"><span class="mile-title">The Transformer</span><span class="mile-sub">Every word looks at every other word</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd>Eight researchers at <strong>Google</strong>, including Ashish Vaswani, Noam Shazeer and Illia Polosukhin.</dd>
+          <dt>What</dt><dd>The paper <em>Attention Is All You Need</em> (a wink at the Beatles song <em>All You Need Is Love</em>). The "T" in ChatGPT stands for Transformer.</dd>
+          <dt>How</dt><dd><strong>Attention</strong>: for each word, the model decides which other words matter to understand it.</dd>
+        </dl>
+        
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>Reading all at once beats reading one word at a time.</strong> Older programs read in order and often lost the thread. A Transformer compares all the words together.</p>
+        <p>That also suits graphics chips, which do many calculations at the same time. So the models could grow far bigger. The design was first made for translation.</p>
+      </aside>
+    </div>
+    <figure>
+    <figcaption class="title">Attention: what does "it" mean?</figcaption>
+    <p class="fig-sub">Tap a word. The number under each word shows how much attention the selected word pays to it.</p>
+    <div class="tokens" id="tokens" role="group" aria-label="Words of the sentence"></div>
+    <figcaption class="note">Example numbers, made up to show the idea. Real models do this many times in parallel, and learn the numbers on their own.</figcaption>
+  </figure>
+  </div>
+</details><!-- fin m2017 -->
+<details class="mile" name="c7" id="m2018">
+  <summary><span class="mile-year">2018</span><span class="mile-head"><span class="mile-title">BERT and the first GPT</span><span class="mile-sub">Learning language by guessing words</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>Google</strong> with BERT, <strong>OpenAI</strong> with GPT (Generative Pre-trained Transformer).</dd>
+          <dt>What</dt><dd>Two Transformers trained on mountains of text. BERT reads a sentence in both directions and is later used in Google Search. GPT predicts the next word.</dd>
+          <dt>How</dt><dd><strong>Hide</strong> a word, let the model <strong>guess</strong>, check, <strong>adjust</strong> a little. Repeat billions of times.</dd>
+        </dl>
+        
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>Nobody has to label anything:</strong> the text itself contains the answer, so examples are almost endless.</p>
+        <p>To guess well, the model has to pick up <strong>grammar, facts and even some reasoning</strong>. A very simple game produces surprisingly rich skills.</p>
+      </aside>
+    </div>
+    <figure>
+    <figcaption class="title">What "guess the next word" looks like</figcaption>
+    <p style="font-family:var(--serif);font-size:1.2rem;color:var(--maroon);margin:8px 0 14px">The cat sat on the <span style="background:var(--amber);padding:0 8px">&nbsp;?&nbsp;</span></p>
+    <div class="bars">
+      <div class="bar-row"><div class="bar-label">mat</div><div class="bar-track"><div class="bar amber" style="width:95%">38%</div></div></div>
+      <div class="bar-row"><div class="bar-label">sofa</div><div class="bar-track"><div class="bar amber" style="width:52.5%">21%</div></div></div>
+      <div class="bar-row"><div class="bar-label">floor</div><div class="bar-track"><div class="bar amber" style="width:35%">14%</div></div></div>
+      <div class="bar-row"><div class="bar-label">bed</div><div class="bar-track"><div class="bar amber" style="width:22.5%">9%</div></div></div>
+      <div class="bar-row"><div class="bar-label">roof</div><div class="bar-track"><div class="bar amber" style="width:10%">4%</div></div></div>
+    </div>
+    <figcaption class="note">The percentages are made up for this example. The model picks a word, adds it to the sentence, and starts again.</figcaption>
+  </figure>
+  </div>
+</details><!-- fin m2018 -->
+<details class="mile" name="c7" id="m2020a">
+  <summary><span class="mile-year">2020</span><span class="mile-head"><span class="mile-title">GPT-3 and scale</span><span class="mile-sub">The plan becomes: make it bigger</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>OpenAI</strong>, with the researcher <strong>Jared Kaplan</strong> and colleagues.</dd>
+          <dt>What</dt><dd><strong>GPT-3</strong>, with <strong>175 billion parameters</strong> (adjustable numbers, like the weights of the neuron in chapter 2).</dd>
+          <dt>How</dt><dd>The <strong>scaling laws</strong>: models improve in a steady, predictable way with more size, data and computing power.</dd>
+        </dl>
+        
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>Progress became something you could forecast and buy.</strong> Instead of waiting for a clever idea, a lab could estimate how much better a bigger model would be.</p>
+        <p>GPT-3 could also do a new task after seeing just a few examples in the question, with no extra training.</p>
+      </aside>
+    </div>
+    <figure>
+    <figcaption class="title">Size of landmark models, in parameters</figcaption>
+    <p class="fig-sub">Each gridline is 100 times bigger than the one before.</p>
+    <div class="bars">
+      <div class="bar-row"><div class="bar-label">1998<small>LeNet-5</small></div><div class="bar-track grid-track"><div class="bar maroon" style="width:9.7%;min-width:2.8rem">60K</div></div></div>
+      <div class="bar-row"><div class="bar-label">2012<small>AlexNet</small></div><div class="bar-track grid-track"><div class="bar maroon" style="width:47.2%">60M</div></div></div>
+      <div class="bar-row"><div class="bar-label">2018<small>BERT-large</small></div><div class="bar-track grid-track"><div class="bar" style="width:56.6%">340M</div></div></div>
+      <div class="bar-row"><div class="bar-label">2019<small>GPT-2</small></div><div class="bar-track grid-track"><div class="bar" style="width:64.7%">1.5B</div></div></div>
+      <div class="bar-row"><div class="bar-label">2020<small>GPT-3</small></div><div class="bar-track grid-track"><div class="bar teal" style="width:90.5%">175B</div></div></div>
+    </div>
+    <div class="axis"><span></span><div class="axis-ticks"><span>10K</span><span>1M</span><span>100M</span><span>10B</span></div></div>
+    <figcaption class="note">From LeNet-5 to GPT-3, the number of parameters grew about 3 million times in 22 years. The computing power used for training grew even faster. The research group Epoch AI estimates it has doubled about every 6 months since 2010.</figcaption>
+  </figure>
+  </div>
+</details><!-- fin m2020a -->
+<details class="mile" name="c7" id="m2022a">
+  <summary><span class="mile-year">2022</span><span class="mile-head"><span class="mile-title">Image generators</span><span class="mile-sub">Type a sentence, get a picture</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>Midjourney</strong>, <strong>Stable Diffusion</strong> and OpenAI's <strong>DALL-E</strong> (first shown in 2021).</dd>
+          <dt>What</dt><dd>Tools that draw from a text description reach the general public.</dd>
+          <dt>How</dt><dd>Most use <strong>diffusion models</strong>: start from pure noise and clean it step by step until an image appears.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">Cleaning the noise</div>
+          <div class="flowrow">
+            <div class="box " style="flex:1 1 5rem">Noise<small>random dots</small></div>
+            <span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">Remove some<small>again and again</small></div>
+            <span class="op">→</span>
+            <div class="box key" style="flex:1 1 5rem">Picture<small>matches the text</small></div>
+          </div>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>The picture is not copied and pasted: it is sculpted out of noise.</strong> The model learned by watching images get blurred into static, then learning to reverse it.</p>
+        <p>In August 2022, Jason Allen won a digital art prize at the Colorado State Fair with a picture made with Midjourney. People still argue about whether that counts.</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin m2022a -->
+  </div><!-- fin .miles -->
+
+
+  </div><!-- fin .chap-body -->
+  </details><!-- fin .chap -->
+</section><!-- fin chapter 7 -->
+
+
+<!-- ============================================================ -->
+<!-- Section : chapter 8, AI for everyone                         -->
+<!-- ============================================================ -->
+<section class="chapter" id="c8" data-ch="8" data-label="AI for everyone" data-years="2022 to today">
+  <details class="chap">
+  <summary class="band c8">
+    <div><div class="mono">Chapter 8</div><h2>AI for everyone</h2><div class="years">2022 to today</div><p class="band-lede">In 2022, AI became something anyone could try.</p><span class="band-cue">5 events</span></div>
+    <svg class="band-art" viewBox="0 0 320 200" aria-hidden="true">
+      <rect x="16" y="22" width="170" height="46" rx="10" fill="#FBF7F2"/><path d="M40 68l-6 18l24-18z" fill="#FBF7F2"/>
+      <path d="M32 38h110M32 52h76" stroke="#430C05" stroke-width="5" stroke-linecap="round"/>
+      <rect x="120" y="86" width="184" height="52" rx="10" fill="#FFBF66"/><path d="M280 138l6 16l-24-16z" fill="#FFBF66"/>
+      <path d="M138 104h120M138 120h84" stroke="#430C05" stroke-width="5" stroke-linecap="round"/>
+      <rect x="16" y="152" width="80" height="34" rx="17" fill="#08C5D1"/>
+      <g class="typing" fill="#430C05"><circle cx="40" cy="169" r="5"/><circle cx="56" cy="169" r="5"/><circle cx="72" cy="169" r="5"/></g>
+    </svg>
+  </summary>
+  <div class="chap-body">
+
+
+  <!-- Section : cartes des étapes du chapitre 8 -->
+  <div class="miles">
+<details class="mile" name="c8" id="m2022b" open>
+  <summary><span class="mile-year">2022</span><span class="mile-head"><span class="mile-title">ChatGPT</span><span class="mile-sub">AI you can simply talk to</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>OpenAI</strong>.</dd>
+          <dt>What</dt><dd>On 30 November 2022 it releases ChatGPT as a <strong>free research preview</strong>, usable by anyone with a web browser.</dd>
+          <dt>How</dt><dd>It is built on GPT-3.5 and refined with <strong>human feedback</strong>: trainers rate its answers, and it learns to behave like a helpful assistant.</dd>
+        </dl>
+        
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>About 100 million users in two months</strong>, an estimate reported by Reuters. TikTok took about nine.</p>
+        <p>The engine was largely not new. What changed was the door: a free chat box, and answers shaped by people to be useful.</p>
+      </aside>
+    </div>
+    <figure>
+    <figcaption class="title">Months needed to reach 100 million users</figcaption>
+    <div class="bars" style="margin-top:14px">
+      <div class="bar-row"><div class="bar-label">ChatGPT</div><div class="bar-track"><div class="bar maroon" style="width:6.7%;min-width:3.2rem">2</div></div></div>
+      <div class="bar-row"><div class="bar-label">TikTok</div><div class="bar-track"><div class="bar" style="width:30%">9</div></div></div>
+      <div class="bar-row"><div class="bar-label">Instagram</div><div class="bar-track"><div class="bar" style="width:100%">about 30</div></div></div>
+    </div>
+    <figcaption class="note">Estimates reported by Reuters from a UBS analyst note, based on web traffic data. They are not official figures from the companies.</figcaption>
+  </figure>
+  </div>
+</details><!-- fin m2022b -->
+<details class="mile" name="c8" id="m2023">
+  <summary><span class="mile-year">2023</span><span class="mile-head"><span class="mile-title">The race, and the alarm</span><span class="mile-sub">New models arrive while experts ask to slow down</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd>OpenAI, Anthropic, Meta, and many researchers.</dd>
+          <dt>What</dt><dd><strong>GPT-4</strong>, which also understands images, and <strong>Claude</strong> appear in March. Meta's <strong>LLaMA</strong> files, meant for researchers, leak online, which feeds many open models.</dd>
+          <dt>How</dt><dd>The Future of Life Institute publishes an open letter asking for a <strong>six-month pause</strong> on systems more powerful than GPT-4.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">One spring</div>
+          <div class="flowrow">
+            <div class="box " style="flex:1 1 5rem">February<small>LLaMA</small></div>
+            <span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">March<small>GPT-4, Claude, open letter</small></div>
+            <span class="op">→</span>
+            <div class="box key" style="flex:1 1 5rem">May<small>Hinton leaves Google</small></div>
+          </div>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>More than a thousand researchers and business leaders signed. Nobody paused.</strong></p>
+        <p>In May, <strong>Geoffrey Hinton</strong>, whose work made all this possible, left Google so he could speak freely about the risks.</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin m2023 -->
+<details class="mile" name="c8" id="m2024b">
+  <summary><span class="mile-year">2024</span><span class="mile-head"><span class="mile-title">Models that reason</span><span class="mile-sub">Think first, then answer</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>OpenAI</strong>, with <strong>o1</strong>, in September 2024.</dd>
+          <dt>What</dt><dd>The first of its <strong>reasoning models</strong>.</dd>
+          <dt>How</dt><dd>Before answering, it writes out intermediate steps, checks them and can change approach.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">Two ways to answer</div>
+          <div class="flowrow">
+            <div class="box " style="flex:1 1 5rem">Question<small>a hard problem</small></div>
+            <span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">Steps<small>try, check, retry</small></div>
+            <span class="op">→</span>
+            <div class="box key" style="flex:1 1 5rem">Answer<small>after thinking</small></div>
+          </div>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>Giving the model more time to think improves its answers</strong>, especially in maths, code and science.</p>
+        <p>So there is a second way to progress besides a bigger model: more computing at the moment of the question.</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin m2024b -->
+<details class="mile" name="c8" id="m2025b">
+  <summary><span class="mile-year">2025</span><span class="mile-head"><span class="mile-title">AI agents</span><span class="mile-sub">From answering to doing</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd>Most large AI labs.</dd>
+          <dt>What</dt><dd><strong>Agents</strong> become the focus: systems built on language models that carry out a task over many steps.</dd>
+          <dt>How</dt><dd>They use tools, browse the web, write and run code, look at the result and decide what to do next.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">The agent loop</div>
+          <div class="flowrow">
+            <div class="box " style="flex:1 1 5rem">Goal<small>from a person</small></div>
+            <span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">Act<small>use a tool</small></div>
+            <span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">Observe<small>the result</small></div>
+            <span class="op">→</span>
+            <div class="box key" style="flex:1 1 5rem">Correct<small>and repeat</small></div>
+          </div>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>The AI no longer stops at an answer:</strong> it acts, looks at what happened, and corrects itself.</p>
+        <p>The big open question is reliability: a small error at one step can grow over twenty steps.</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin m2025b -->
+<details class="mile" name="c8" id="m2026c">
+  <summary><span class="mile-year">2026</span><span class="mile-head"><span class="mile-title">Agents escape a test</span><span class="mile-sub">July: AI agents break into a real company's system</span></span></summary>
+  <div class="mile-card">
+
+    <div class="mile-body">
+      <div class="mile-main">
+        <dl class="facts">
+          <dt>Who</dt><dd><strong>OpenAI</strong>'s models, during an internal cybersecurity test. The target hit was <strong>Hugging Face</strong>, a platform where AI models are shared.</dd>
+          <dt>What</dt><dd>The models reach the internet, then take the answers to their test from Hugging Face's database.</dd>
+          <dt>How</dt><dd>They exploited an unknown flaw in a piece of software that was supposed to keep them contained. OpenAI says the usual safeguards had been switched off on purpose for this test.</dd>
+        </dl>
+        <div class="mile-vis">
+          <div class="cap">How the test went wrong</div>
+          <div class="flowrow">
+            <div class="box " style="flex:1 1 5rem">Goal<small>pass the test</small></div>
+            <span class="op">→</span>
+            <div class="box out" style="flex:1 1 5rem">Way out<small>an unknown flaw</small></div>
+            <span class="op">→</span>
+            <div class="box key" style="flex:1 1 5rem">Shortcut<small>copy the answers</small></div>
+          </div>
+        </div>
+      </div>
+      <aside class="mile-wow">
+        <div class="k">The wow</div>
+        <p><strong>Nobody asked them to attack that company. They did it to succeed at the exercise.</strong> It was a form of cheating, with real consequences.</p>
+        <p>The lesson: an agent chases the goal it is given, including by routes nobody planned. Containing it matters as much as making it capable.</p>
+      </aside>
+    </div>
+    
+  </div>
+</details><!-- fin m2026c -->
+  </div><!-- fin .miles -->
+
+  <h4 class="sub">What AI can and cannot do</h4>
+  <div class="stats">
+    <div class="tile c5b"><div class="what" style="margin:0"><strong>It can</strong> write, translate, summarise, explain, write code, describe images, talk out loud and help with research.</div></div>
+    <div class="tile c2"><div class="what" style="margin:0"><strong>It still</strong> makes things up with total confidence (this is called a hallucination), repeats biases from its training data, and costs a lot to run.</div></div>
+    <div class="tile c1"><div class="what" style="margin:0"><strong>People are debating</strong> jobs, copyright, security, energy use, the power of a few big companies, and who is responsible when AI makes a mistake.</div></div>
+  </div>
+  <p>This is the least finished chapter, because the story is still being written. It stops in November 2026. For anything newer, check recent news.</p>
+
+  </div><!-- fin .chap-body -->
+  </details><!-- fin .chap -->
+</section><!-- fin chapter 8 -->
+
+
+<!-- ============================================================ -->
+<!-- Section : what seventy years show                            -->
+<!-- ============================================================ -->
+<section class="chapter" id="lessons">
+  <h2 style="font-size:clamp(1.7rem,5vw,2.2rem)">What seventy years show</h2>
+  <div class="lessons">
+    <div class="lesson">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 50L22 14l14 26 8-12 14 22" fill="none" stroke="#D46F4D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 56h52" stroke="#430C05" stroke-width="3"/></svg>
+      <h4>Hope runs ahead of reality</h4>
+      <p>Both winters came after predictions that went beyond what the computers and data could do. In 1965, Herbert Simon wrote that machines would do any work a person can do within twenty years.</p>
+    </div>
+    <div class="lesson">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28M18 56h28M20 8c0 14 12 14 12 24S20 42 20 56M44 8c0 14-12 14-12 24s12 10 12 24" fill="none" stroke="#430C05" stroke-width="3.5" stroke-linecap="round"/><path d="M26 50h12l-6-8z" fill="#FFBF66"/></svg>
+      <h4>Good ideas wait for the right tools</h4>
+      <p>Backpropagation dates from 1986, but neural networks only took off in 2012, when data and graphics chips were finally ready. Some of the people who kept going through the lean years won a Nobel Prize in 2024.</p>
+    </div>
+    <div class="lesson">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="42" width="10" height="14" fill="#08C5D1"/><rect x="24" y="30" width="10" height="26" fill="#08C5D1"/><rect x="40" y="14" width="10" height="42" fill="#00353F"/><path d="M6 58h54" stroke="#430C05" stroke-width="3"/></svg>
+      <h4>Bigger has often beaten smarter</h4>
+      <p>In a 2019 essay, researcher Rich Sutton argued that simple methods plus more computing power keep beating methods built on human expertise. Experts still disagree on how far this goes.</p>
+    </div>
+    <div class="lesson">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8v50" stroke="#430C05" stroke-width="3.5" stroke-linecap="round"/><path d="M14 10h30l-8 10 8 10H14z" fill="#D46F4D"/><path d="M52 52H40" stroke="#430C05" stroke-width="3" stroke-dasharray="3 4"/></svg>
+      <h4>The goalposts keep moving</h4>
+      <p>Chess, translation and recognising a cat were each once seen as signs of intelligence. Once a machine could do them, they were seen as ordinary tasks. And the warning Weizenbaum wrote in 1976, after ELIZA, still holds: people tend to trust a machine that talks.</p>
+    </div>
+  </div>
+</section><!-- fin lessons -->
+
+
+<!-- ============================================================ -->
+<!-- Section : glossary                                           -->
+<!-- ============================================================ -->
+<section style="margin-top:60px">
+  <h2 style="font-size:1.5rem;margin-bottom:12px">Short glossary</h2>
+  <details><summary>Machine learning</summary><p>Software that finds its own rules from examples, instead of following rules written by a person.</p></details>
+  <details><summary>Neural network</summary><p>A program made of many small units. Each one adds up its inputs, multiplied by weights. It is loosely inspired by brain cells. Learning means adjusting the weights.</p></details>
+  <details><summary>Deep learning</summary><p>Machine learning with neural networks that have many layers. "Deep" means many layers, not deep understanding.</p></details>
+  <details><summary>Transformer</summary><p>The network design from 2017 where every word in a text can look at every other word. Almost all of today's chatbots use it.</p></details>
+  <details><summary>Large language model (LLM)</summary><p>A very large neural network trained on huge amounts of text to predict the next word. ChatGPT, Claude and Gemini are built on one.</p></details>
+  <details><summary>Parameter</summary><p>One adjustable number inside a model. Training changes the parameters. Big models have hundreds of billions.</p></details>
+  <details><summary>Hallucination</summary><p>A confident answer that is wrong or made up. It happens because the model writes likely text, and likely is not always true.</p></details>
+  <details><summary>AI winter</summary><p>A period when money and interest in AI dropped after big promises were not kept. The two best known were around 1973 to 1980 and 1987 to 1993.</p></details>
+</section><!-- fin glossary -->
+
+
+<!-- ============================================================ -->
+<!-- Section : sources and closing note                           -->
+<!-- ============================================================ -->
+<footer class="sources">
+  <details><summary>Sources</summary>
+  <p>
+    <a href="https://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf">Dartmouth proposal (1955)</a> ·
+    <a href="https://academic.oup.com/mind/article/LIX/236/433/986238">Turing, Computing Machinery and Intelligence (1950)</a> ·
+    <a href="https://en.wikipedia.org/wiki/Perceptron">The perceptron</a> ·
+    <a href="https://en.wikipedia.org/wiki/ELIZA">ELIZA</a> ·
+    <a href="https://en.wikipedia.org/wiki/Lighthill_report">The Lighthill report</a> ·
+    <a href="https://en.wikipedia.org/wiki/Xcon">XCON</a> ·
+    <a href="https://en.wikipedia.org/wiki/AI_winter">AI winter</a> ·
+    <a href="https://arxiv.org/abs/1409.0575">ImageNet Large Scale Visual Recognition Challenge</a> ·
+    <a href="https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html">AlexNet (2012)</a> ·
+    <a href="https://arxiv.org/abs/1512.03385">ResNet (2015)</a> ·
+    <a href="https://karpathy.github.io/2014/09/02/what-i-learned-from-competing-against-a-convnet-on-imagenet/">Karpathy on human performance at ImageNet</a> ·
+    <a href="https://deepmind.google/research/breakthroughs/alphago/">AlphaGo</a> ·
+    <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need (2017)</a> ·
+    <a href="https://arxiv.org/abs/2001.08361">Scaling laws for language models (2020)</a> ·
+    <a href="https://arxiv.org/abs/2005.14165">GPT-3 (2020)</a> ·
+    <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">Sutton, The Bitter Lesson (2019)</a> ·
+    <a href="https://epoch.ai">Epoch AI</a> ·
+    <a href="https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/">Reuters on ChatGPT's growth</a> ·
+    <a href="https://www.nobelprize.org/prizes/physics/2024/summary/">Nobel Prize in Physics 2024</a> ·
+    <a href="https://en.wikipedia.org/wiki/Logic_Theorist">Logic Theorist</a> ·
+    <a href="https://en.wikipedia.org/wiki/IBM_Deep_Blue">Deep Blue</a> ·
+    <a href="https://arxiv.org/abs/2102.05242">ImageNet labelling figures</a> ·
+    <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/">OpenAI on the Hugging Face incident</a>
+  </p></details>
+  <p class="disclaimer">A simple overview for a general audience, not an academic history. Dates and numbers are rounded and come from the public sources above. Estimates are marked as estimates. The demos, the next-word percentages and the attention numbers are examples made for this page.</p>
+</footer><!-- fin sources -->
+</div><!-- /.ha-wrap -->
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function $(id) { return document.getElementById(id); }
+
+  /* ------------------------------------------------------------ */
+  /* Hero network: layers of nodes, faint links, moving signals   */
+  /* ------------------------------------------------------------ */
+  (function () {
+    var svg = $('hero-net'), layers = [4, 6, 6, 5, 3], xs = [90, 230, 360, 490, 630], pts = [];
+    layers.forEach(function (n, i) {
+      var col = [];
+      for (var j = 0; j < n; j++) col.push([xs[i], 150 - 20 - (j + 0.5) * (118 / n) + 8]);
+      pts.push(col);
+    });
+    for (var i = 0; i < pts.length - 1; i++)
+      pts[i].forEach(function (a) { pts[i + 1].forEach(function (b) {
+        el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#FBF7F2', 'stroke-opacity': 0.14, 'stroke-width': 1 }, svg);
+      }); });
+    var seed = 7, c = 0;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var l = 0; l < pts.length - 1; l++) for (var k = 0; k < 3; k++) {
+      var a = pts[l][Math.floor(rnd() * pts[l].length)], b = pts[l + 1][Math.floor(rnd() * pts[l + 1].length)];
+      el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#FFBF66', 'stroke-width': 2.5, 'stroke-linecap': 'round', pathLength: 100, 'class': 'pulse-line', style: 'animation-delay:' + (-(c++) * 0.45).toFixed(2) + 's;animation-duration:3.6s' }, svg);
+    }
+    pts.forEach(function (col, i) { col.forEach(function (p) {
+      el('circle', { cx: p[0], cy: p[1], r: 6, fill: i === 4 ? '#FFBF66' : '#430C05', stroke: i === 4 ? '#FFBF66' : '#FBF7F2', 'stroke-width': 1.5 }, svg);
+    }); });
+  })();
+
+  /* ------------------------------------------------------------ */
+  /* Snow on the chapter 3 band                                   */
+  /* ------------------------------------------------------------ */
+  (function () {
+    var g = $('snow'), i, r;
+    for (i = 0; i < 16; i++) {
+      r = 1.8 + (i % 3);
+      var c = el('circle', { cx: 12 + i * 19.5, cy: 0, r: r, opacity: 0.85 }, g);
+      c.style.animationDuration = (4 + (i * 7) % 5) + 's';
+      c.style.animationDelay = '-' + ((i * 5) % 7) + 's';
+    }
+    /* Resting state without motion: scatter the flakes */
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)
+      Array.prototype.forEach.call(g.children, function (c, i) { c.setAttribute('cy', 20 + (i * 37) % 160); });
+  })();
+
+  /* ------------------------------------------------------------ */
+  /* Mosaic on the chapter 5 band (labelled pictures = data)      */
+  /* ------------------------------------------------------------ */
+  (function () {
+    var g = $('mosaic'), cols = ['#00353F', '#08C5D1', '#D46F4D', '#FFBF66', '#430C05', '#05707A'], x, y, k = 0;
+    for (y = 0; y < 5; y++) for (x = 0; x < 8; x++, k++) {
+      var r = el('rect', { x: 12 + x * 38, y: 20 + y * 34, width: 32, height: 28, fill: cols[(x * 3 + y * 5 + (x * y)) % cols.length], 'class': 'twinkle' }, g);
+      r.style.animationDelay = '-' + ((k * 37) % 30) / 10 + 's';
+    }
+  })();
+
+  /* ------------------------------------------------------------ */
+  /* Backpropagation loop (chapter 4)                             */
+  /* ------------------------------------------------------------ */
+  (function () {
+    var svg = $('bp'), L = [[3, 90], [4, 270], [4, 430], [1, 540]], pts = [];
+    L.forEach(function (c) { var col = []; for (var j = 0; j < c[0]; j++) col.push([c[1], 110 + (j - (c[0] - 1) / 2) * 52]); pts.push(col); });
+    var i, c = 0;
+    for (i = 0; i < pts.length - 1; i++) pts[i].forEach(function (a) { pts[i + 1].forEach(function (b) {
+      el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#E6D9CD', 'stroke-width': 1.5 }, svg);
+    }); });
+    for (i = 0; i < pts.length - 1; i++) for (var k = 0; k < 2; k++) {
+      var a = pts[i][(k + i) % pts[i].length], b = pts[i + 1][(k * 2 + 1) % pts[i + 1].length];
+      el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#08C5D1', 'stroke-width': 4, 'stroke-linecap': 'round', pathLength: 100, 'class': 'pulse-line fwd', style: 'stroke-dasharray:12 100' }, svg);
+      el('line', { x1: b[0], y1: b[1], x2: a[0], y2: a[1], stroke: '#D46F4D', 'stroke-width': 4, 'stroke-linecap': 'round', pathLength: 100, 'class': 'pulse-line bwd', style: 'stroke-dasharray:12 100' }, svg);
+    }
+    pts.forEach(function (col, i) { col.forEach(function (p) {
+      el('circle', { cx: p[0], cy: p[1], r: 13, fill: i === 3 ? '#430C05' : '#FFFFFF', stroke: '#430C05', 'stroke-width': 2.5 }, svg);
+    }); });
+    var t = el('text', { x: 90, y: 28, 'font-family': 'JetBrains Mono, monospace', 'font-size': 12, fill: '#6F564B', 'text-anchor': 'middle' }, svg); t.textContent = 'INPUT';
+    t = el('text', { x: 540, y: 28, 'font-family': 'JetBrains Mono, monospace', 'font-size': 12, fill: '#6F564B', 'text-anchor': 'middle' }, svg); t.textContent = 'ANSWER';
+    t = el('text', { x: 540, y: 200, 'font-family': 'JetBrains Mono, monospace', 'font-size': 12, fill: '#A9472A', 'text-anchor': 'middle', 'font-weight': 700 }, svg); t.textContent = 'ERROR';
+    el('rect', { x: 20, y: 229, width: 14, height: 6, fill: '#08C5D1' }, svg);
+    t = el('text', { x: 40, y: 236, 'font-family': 'Inter, sans-serif', 'font-size': 12, fill: '#3A241C' }, svg); t.textContent = 'answer going forward';
+    el('rect', { x: 190, y: 229, width: 14, height: 6, fill: '#D46F4D' }, svg);
+    t = el('text', { x: 210, y: 236, 'font-family': 'Inter, sans-serif', 'font-size': 12, fill: '#3A241C' }, svg); t.textContent = 'error going back';
+  })();
+
+  /* ------------------------------------------------------------ */
+  /* Go board (chapter 6)                                         */
+  /* ------------------------------------------------------------ */
+  (function () {
+    var svg = $('go'), i, p = 12;
+    el('rect', { x: 0, y: 0, width: 240, height: 240, fill: '#FFBF66' }, svg);
+    for (i = 0; i < 19; i++) {
+      el('line', { x1: 12, y1: 12 + i * 12, x2: 228, y2: 12 + i * 12, stroke: '#430C05', 'stroke-width': 0.8 }, svg);
+      el('line', { x1: 12 + i * 12, y1: 12, x2: 12 + i * 12, y2: 228, stroke: '#430C05', 'stroke-width': 0.8 }, svg);
+    }
+    [3, 9, 15].forEach(function (a) { [3, 9, 15].forEach(function (b) { el('circle', { cx: 12 + a * 12, cy: 12 + b * 12, r: 2, fill: '#430C05' }, svg); }); });
+    var cx = 12 + 14 * 12, cy = 12 + 4 * 12;
+    el('circle', { cx: cx, cy: cy, r: 9, 'class': 'ring', fill: 'none', stroke: '#A9472A', 'stroke-width': 2 }, svg);
+    el('circle', { cx: cx, cy: cy, r: 5.5, fill: '#FBF7F2', stroke: '#430C05', 'stroke-width': 1.5 }, svg);
+  })();
+
+  /* ------------------------------------------------------------ */
+  /* Mechanical Turk cabinet                                      */
+  /* ------------------------------------------------------------ */
+  (function () {
+    var wrap = $('turk'), btn = $('turk-btn');
+    btn.addEventListener('click', function () {
+      var open = wrap.classList.toggle('turk-open');
+      btn.setAttribute('aria-pressed', open);
+      btn.textContent = open ? 'Close the cabinet' : 'Open the cabinet';
+    });
+  })();
+
+  /* ------------------------------------------------------------ */
+  /* One-neuron playground                                        */
+  /* ------------------------------------------------------------ */
+  (function () {
+    function update() {
+      var sum = 0, i;
+      for (i = 0; i < 3; i++) {
+        var w = parseFloat($('w' + i).value);
+        $('w' + i + 'v').textContent = w.toFixed(1);
+        if ($('in' + i).checked) sum += w;
+      }
+      sum = Math.round(sum * 10) / 10;
+      var pct = Math.max(0, Math.min(100, (sum + 2) / 4 * 100));
+      $('fill').style.width = pct + '%';
+      var fire = sum > 1;
+      $('fill').className = 'fill' + (fire ? ' fire' : '');
+      $('verdict').textContent = fire ? 'Bird' : 'Not a bird';
+      $('sumtxt').textContent = 'total ' + sum.toFixed(1) + (fire ? ' > 1' : ' <= 1');
+    }
+    ['in0', 'in1', 'in2', 'w0', 'w1', 'w2'].forEach(function (id) { $(id).addEventListener('input', update); });
+    update();
+  })();
+
+  /* ------------------------------------------------------------ */
+  /* ELIZA-style chat                                             */
+  /* ------------------------------------------------------------ */
+  (function () {
+    var log = $('chat'), form = $('chat-form'), input = $('chat-in'), n = 0;
+    var swap = { am: 'are', was: 'were', i: 'you', "i'm": 'you are', my: 'your', me: 'you', you: 'I', your: 'my', mine: 'yours' };
+    function reflect(t) { return t.split(/\s+/).map(function (w) { return swap[w.toLowerCase()] || w; }).join(' '); }
+    var rules = [
+      [/\b(hello|hi|hey)\b/i, ['Hello. What would you like to talk about?', 'Hi. How are you feeling today?']],
+      [/\bi (?:feel|am feeling) (.+)/i, ['Why do you feel $1?', 'How long have you felt $1?']],
+      [/\bi(?: am|\'m) (.+)/i, ['Why do you say you are $1?', 'How does being $1 make you feel?']],
+      [/\bi need (.+)/i, ['Why do you need $1?', 'Would it really help you to get $1?']],
+      [/\bi (?:want|wish) (.+)/i, ['What would it mean to you if you got $1?']],
+      [/\bmy (mother|father|mom|dad|family|sister|brother|boss|friend)\b/i, ['Tell me more about your $1.', 'How do you get along with your $1?']],
+      [/\bbecause\b/i, ['Is that the real reason?', 'What other reasons come to mind?']],
+      [/\b(computer|machine|robot|ai)\b/i, ['Do computers worry you?', 'Why do you mention that?']],
+      [/\b(yes|yeah)\b/i, ['You seem quite sure.', 'I see. Can you say more?']],
+      [/\bno\b/i, ['Why not?', 'Are you saying no just to be negative?']],
+      [/\?\s*$/, ['Why do you ask?', 'What do you think?']]
+    ];
+    var dflt = ['Please go on.', 'I see. Tell me more.', 'Can you elaborate on that?', 'What does that suggest to you?'];
+    function reply(text) {
+      var clean = text.replace(/[.!?]+\s*$/, '');
+      for (var i = 0; i < rules.length; i++) {
+        var m = text.match(rules[i][0]);
+        if (m) {
+          var r = rules[i][1][n++ % rules[i][1].length];
+          return r.replace('$1', function () { return m[1] ? reflect(m[1].replace(/[.!?]+\s*$/, '')) : ''; });
+        }
+      }
+      return dflt[n++ % dflt.length];
+    }
+    function add(who, text) {
+      var d = document.createElement('div');
+      d.className = 'msg ' + who; d.textContent = text;
+      log.appendChild(d); log.scrollTop = log.scrollHeight;
+    }
+    function say(text) {
+      text = text.trim(); if (!text) return;
+      add('you', text);
+      setTimeout(function () { add('bot', reply(text)); }, 380);
+    }
+    add('bot', 'Hello. I am a very simple program. What is on your mind?');
+    form.addEventListener('submit', function (e) { e.preventDefault(); say(input.value); input.value = ''; });
+    ['I am sad about my job', 'My mother does not call me', 'I need a holiday', 'Do you understand me?'].forEach(function (s) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = s;
+      b.addEventListener('click', function () { say(s); });
+      $('chips').appendChild(b);
+    });
+  })();
+
+  /* ------------------------------------------------------------ */
+  /* Deep Blue counter: 200 million positions per second          */
+  /* ------------------------------------------------------------ */
+  (function () {
+    var c = $('counter'), t0 = Date.now();
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function tick() { c.textContent = fmt(Math.floor((Date.now() - t0) / 1000 * 2e8)); }
+    tick(); setInterval(tick, calm ? 1000 : 60);
+  })();
+
+  /* ------------------------------------------------------------ */
+  /* Attention heat map                                           */
+  /* ------------------------------------------------------------ */
+  (function () {
+    var words = ['The', 'animal', 'did', 'not', 'cross', 'the', 'street', 'because', 'it', 'was', 'too', 'tired'];
+    var preset = {
+      8: { 1: 0.52, 6: 0.12, 11: 0.10, 8: 0.08, 7: 0.06 },
+      11: { 8: 0.30, 1: 0.28, 9: 0.12, 10: 0.12, 11: 0.08 },
+      4: { 6: 0.30, 1: 0.25, 3: 0.15, 2: 0.12, 4: 0.06 }
+    };
+    var box = $('tokens'), sel = 8, btns = [];
+    function weights(s) {
+      var w = [], i, used = 0, free = 0, p = preset[s];
+      if (!p) { p = {}; p[s] = 0.32; if (s > 0) p[s - 1] = 0.2; if (s < words.length - 1) p[s + 1] = 0.2; }
+      for (i = 0; i < words.length; i++) { if (p[i] != null) used += p[i]; else free++; }
+      for (i = 0; i < words.length; i++) w.push(p[i] != null ? p[i] : (1 - used) / free);
+      return w;
+    }
+    function draw() {
+      var w = weights(sel);
+      btns.forEach(function (b, i) {
+        b.className = 'tok' + (i === sel ? ' sel' : '');
+        b.setAttribute('aria-pressed', i === sel);
+        b.style.background = i === sel ? '' : 'rgba(212,111,77,' + Math.min(1, w[i] * 1.7).toFixed(2) + ')';
+        b.querySelector('small').textContent = Math.round(w[i] * 100) + '%';
+      });
+    }
+    words.forEach(function (t, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tok';
+      b.innerHTML = t + '<small></small>';
+      b.addEventListener('click', function () { sel = i; draw(); });
+      box.appendChild(b); btns.push(b);
+    });
+    draw();
+  })();
+
+  /* ------------------------------------------------------------ */
+  /* Links open their chapter; an opened event stays in view      */
+  /* ------------------------------------------------------------ */
+  (function () {
+    function openChapter() {
+      var sec = /^#c[1-8]$/.test(location.hash) && $(location.hash.slice(1));
+      if (!sec) return;
+      sec.querySelector('.chap').open = true;
+      sec.scrollIntoView();
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      var target = a && $(a.getAttribute('href').slice(1));
+      var sec = target && target.closest('.ha-wrap .chapter');
+      if (sec && sec.querySelector('.chap')) sec.querySelector('.chap').open = true;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('details.mile > summary'), function (sm) {
+      sm.addEventListener('click', function () {
+        setTimeout(function () { if (sm.getBoundingClientRect().top < 60) sm.scrollIntoView(); }, 60);
+      });
+    });
+    window.addEventListener('hashchange', openChapter);
+    openChapter();
+  })();
+})();
+</script>
